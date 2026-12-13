@@ -72,6 +72,8 @@
     t.addEventListener('mouseleave', function () { hover = -1; t.classList.remove('hov'); });
     tagsEl.appendChild(t); tags.push(t);
   });
+  var closeB = document.createElement('button'); closeB.type = 'button'; closeB.className = 'ep-close'; closeB.setAttribute('aria-label', 'Close demo'); closeB.innerHTML = '&times;';
+  closeB.addEventListener('click', function () { panel.classList.remove('open'); }); panel.appendChild(closeB);
   var mq = matchMedia('(max-width:760px)');
   function placeBar() { if (mq.matches) { if (sysbar.parentNode !== stage) stage.insertBefore(sysbar, panel); } else if (sysbar.parentNode !== hero) hero.appendChild(sysbar); }
   placeBar(); mq.addEventListener ? mq.addEventListener('change', placeBar) : mq.addListener(placeBar);
@@ -110,7 +112,7 @@
     tags.forEach(function (t, k) { t.classList.toggle('on', k === i); });
     render(i); engineSelect(i);
   }
-  function user() { auto = false; clearTimeout(autoT); }
+  function user() { auto = false; clearTimeout(autoT); if (mq.matches) setTimeout(function () { panel.classList.add('open'); }, 30); }
   function tour() { if (!auto) return; select((active + 1) % SYS.length); autoT = setTimeout(tour, 6200); }
 
   /* ---------- 3D ---------- */
