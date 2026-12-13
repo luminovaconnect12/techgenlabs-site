@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Instrument+Serif:ital@1&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08090c;--surface:#0f1116;--ink:#f0f1f4;--mist:#969ba6;--dim:#565b66;--accent:#6f9ceb;--on-accent:#08090c;--line:rgba(240,241,244,.08);--line-2:rgba(240,241,244,.16);--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Space Mono',ui-monospace,monospace}
+:root{--bg:#08090c;--surface:#0f1116;--ink:#f0f1f4;--mist:#969ba6;--dim:#797e89;--accent:#6f9ceb;--on-accent:#08090c;--line:rgba(240,241,244,.08);--line-2:rgba(240,241,244,.16);--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Space Mono',ui-monospace,monospace}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.6}
 a{color:inherit;text-decoration:none}::selection{background:var(--accent);color:var(--on-accent)}
@@ -54,10 +54,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"AI Automation Readiness Checklist","url":"https://techgenlabs.com/ai-automation-readiness-checklist.html","description":"A free 12-point checklist to find the workflow in your business with the fastest AI-automation payback, and whether you need an agent, a chatbot, or neither.","publisher":{"@type":"Organization","name":"TechGen Labs","logo":{"@type":"ImageObject","url":"https://techgenlabs.com/og-cover.png"}}}
 </script>
-</head>
-<body>
+<link rel="stylesheet" href="/assets/enhance.css"><script src="/assets/enhance.js" defer></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
 <nav><div class="wrap">
-  <a class="logo" href="index.html"><img src="logo-header.png" alt="TechGenLabs" height="29" style="height:29px;width:auto;display:block"></a>
+  <a class="logo" href="/"><img src="logo-header.png" alt="TechGenLabs" height="29" style="height:29px;width:auto;display:block"></a>
   <div class="navlinks">
     <a href="services.html">Services</a>
     <a href="work.html">Work</a>
@@ -67,7 +67,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   </div>
 </div></nav>
 
-<main class="wrap"><div class="main">
+<main id="main" class="wrap"><div class="main">
   <p class="eyebrow2">Free tool &middot; 5 minutes</p>
   <h1>AI Automation Readiness Checklist</h1>
   <p class="lede">Twelve questions to find the one workflow in your business with the fastest AI-automation payback &mdash; and whether it needs an agent, a chatbot, or neither.</p>
@@ -117,7 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 <footer><div class="wrap"><span style="display:flex;align-items:center;gap:14px"><img src="logo-header.png" alt="TechGenLabs" height="30" style="height:30px;width:auto"> &copy; <span id="yr2"></span> TechGenLabs</span><span>info@techgenlabs.com</span></div></footer><script>var y=document.getElementById("yr2");if(y)y.textContent=new Date().getFullYear();</script>
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('yr2').textContent=new Date().getFullYear();
 // Lead capture — set CAPTURE_ENDPOINT to a Formspree/Getform/webhook URL to go live.
 // Until then the form confirms gracefully so nothing is broken for visitors.
 const CAPTURE_ENDPOINT="https://formsubmit.co/ajax/info@techgenlabs.com";

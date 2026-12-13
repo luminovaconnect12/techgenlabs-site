@@ -1,0 +1,19 @@
+/* TechGen Labs: site-wide accessibility and resilience layer (Dec 2026) */
+.skip-link{position:absolute;left:1rem;top:-100px;z-index:1000;background:var(--accent,#6f9ceb);color:var(--on-accent,#08090c);padding:.7rem 1.1rem;border-radius:999px;font:600 .9rem/1 system-ui,sans-serif;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:1rem}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent,#6f9ceb);outline-offset:3px;border-radius:6px}
+/* The colour switcher covered page content on phones */
+@media(max-width:768px){.sw{display:none!important}}
+/* Respect reduced-motion: show everything, no custom cursor, no preloader */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+ body{cursor:auto!important}.cur{display:none!important}#pre{display:none!important}
+ .rv{opacity:1!important;transform:none!important}
+ .about .word{opacity:1!important}
+ .hero h1 .rowline>span{transform:none!important}
+}
+/* Fallback if animation libraries fail to load: never leave content hidden */
+html.tg-fallback .rv,html.tg-fallback .about .word{opacity:1!important;transform:none!important}
+html.tg-fallback .hero h1 .rowline>span{transform:none!important}
+html.tg-fallback #pre{display:none!important}
+html.tg-fallback body{cursor:auto!important}html.tg-fallback .cur{display:none!important}

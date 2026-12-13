@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Instrument+Serif:ital@1&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08090c;--surface:#0f1116;--ink:#f0f1f4;--mist:#969ba6;--dim:#565b66;--accent:#6f9ceb;--on-accent:#08090c;--line:rgba(240,241,244,.08);--line-2:rgba(240,241,244,.16);--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Space Mono',ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--bg:#08090c;--surface:#0f1116;--ink:#f0f1f4;--mist:#969ba6;--dim:#797e89;--accent:#6f9ceb;--on-accent:#08090c;--line:rgba(240,241,244,.08);--line-2:rgba(240,241,244,.16);--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Space Mono',ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.6}
 a{color:inherit;text-decoration:none}::selection{background:var(--accent);color:var(--on-accent)}
@@ -65,10 +65,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 {"@type":"Question","name":"Is it safe to use AI agents with employee data?","acceptedAnswer":{"@type":"Answer","text":"It can be, with controls. Employee data is sensitive and often regulated, so agents need scoped access (least privilege), audit logging, human approval on consequential actions, bias monitoring in hiring, and clear retention rules. Keep a human in the loop on offers, terminations and anything with legal or pay impact."}}
 ]}
 </script>
-</head>
-<body>
+<link rel="stylesheet" href="/assets/enhance.css"><script src="/assets/enhance.js" defer></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
 <nav><div class="wrap">
-  <a class="logo" href="index.html"><img src="logo-header.png" alt="TechGenLabs" height="29" style="height:29px;width:auto;display:block"></a>
+  <a class="logo" href="/"><img src="logo-header.png" alt="TechGenLabs" height="29" style="height:29px;width:auto;display:block"></a>
   <div class="navlinks">
     <a href="services.html">Services</a>
     <a href="work.html">Work</a>
@@ -78,7 +78,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   </div>
 </div></nav>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <article class="article">
     <a class="back" href="blog.html">&larr; All articles</a>
     <div class="meta">Guide &middot; AI &amp; Automation &middot; August 3, 2026</div>
@@ -167,9 +167,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       </div>
     </div>
   </article>
+<aside class="post-cta" aria-label="Work with TechGen Labs" style="margin:3.5rem 0 1rem;padding:clamp(1.5rem,3vw,2.2rem);border:1px solid var(--line-2,rgba(240,241,244,.16));border-radius:1.2rem;background:var(--surface,#0f1116)"><p style="font-family:var(--mono,monospace);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#6f9ceb);margin:0 0 .8rem">Work with TechGen Labs</p><h2 style="margin:0 0 .7rem;font-size:clamp(1.4rem,2.6vw,1.9rem)">Planning an AI agent or automation project?</h2><p style="margin:0 0 1.3rem;color:var(--mist,#969ba6)">Book a 30-minute call. We&rsquo;ll scope a fixed-price pilot, and you&rsquo;ll see a working demo every Friday once we start.</p><div style="display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center"><a class="btn" href="contact.html" style="margin-top:0">Book a discovery call &rarr;</a><a href="services.html" style="text-decoration:underline;text-underline-offset:3px;color:var(--mist,#969ba6)">Explore services</a></div></aside>
 </main>
 
 <footer><div class="wrap"><span style="display:flex;align-items:center;gap:14px"><img src="logo-header.png" alt="TechGenLabs" height="30" style="height:30px;width:auto"> &copy; <span id="yr2"></span> TechGenLabs</span><span>info@techgenlabs.com</span></div></footer><script>var y=document.getElementById("yr2");if(y)y.textContent=new Date().getFullYear();</script>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>document.getElementById('yr2').textContent=new Date().getFullYear();</script>
 </body>
 </html>
