@@ -74,7 +74,7 @@ header.hero{background:radial-gradient(1200px 800px at 72% 42%,color-mix(in srgb
 .scrollcue{position:absolute;left:clamp(1.25rem,4vw,3.5rem);bottom:4.6rem;z-index:4;width:22px;height:36px;border:1.5px solid var(--line-2);border-radius:12px}
 .scrollcue span{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--accent);animation:cue 1.8s var(--ease) infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
-.sw{bottom:auto!important;top:92px}
+
 @media(max-width:768px){.hl{display:none}.hero .br{bottom:3.6rem}.scrollcue{display:none}.hbar{padding:.7rem 0}}
 @media(prefers-reduced-motion:reduce){.hbar-t,.hero h1 .swapword,.scrollcue span{animation:none}}
 .hero .lede{pointer-events:auto;margin-top:1.6rem;max-width:44ch;color:var(--mist);font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.5}
@@ -355,31 +355,37 @@ html.rm .hsec{height:auto;overflow-x:auto}html.rm .htrack{position:static;paddin
 #preCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #pre .big,#pre .lab{position:relative;z-index:1}
 </style>
-<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="TechGen Labs"><meta name="theme-color" content="#08090c"><link rel="canonical" href="https://techgenlabs.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="TechGen Labs"><meta property="og:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta property="og:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta property="og:url" content="https://techgenlabs.com/"><meta property="og:image" content="https://techgenlabs.com/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta name="twitter:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta name="twitter:image" content="https://techgenlabs.com/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://techgenlabs.com/#org","name":"TechGen Labs","url":"https://techgenlabs.com/","logo":"https://techgenlabs.com/og-cover.png","image":"https://techgenlabs.com/og-cover.png","description":"TechGen Labs is a US digital product studio building AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with 50-500 employees.","foundingDate":"2024","email":"info@techgenlabs.com","slogan":"Built to mean impact.","areaServed":{"@type":"Country","name":"United States"},"knowsAbout":["AI agents","AI agent development","Workflow automation","AI chatbots","Voice AI agents","CRM automation","Custom software development","Web development","Mobile app development","SaaS development","Conversion rate optimization","SEO"],"contactPoint":{"@type":"ContactPoint","email":"info@techgenlabs.com","contactType":"sales","areaServed":"US","availableLanguage":"English"},"sameAs":[]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does TechGen Labs do?","acceptedAnswer":{"@type":"Answer","text":"TechGen Labs is a US digital product studio that builds AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with roughly 50-500 employees."}},{"@type":"Question","name":"Who does TechGen Labs work with?","acceptedAnswer":{"@type":"Answer","text":"Founders, COOs, operations and RevOps leaders at US SMB and mid-market companies (about 50-500 employees) in B2B services, e-commerce and healthcare-adjacent operations."}},{"@type":"Question","name":"How much does an AI agent cost?","acceptedAnswer":{"@type":"Answer","text":"Simple pilots run $5,000-$50,000, mid-tier builds $20,000-$80,000, and advanced multi-agent systems $100,000+. TechGen Labs scopes a fixed-price pilot up front."}},{"@type":"Question","name":"How fast can TechGen Labs ship a project?","acceptedAnswer":{"@type":"Answer","text":"Most builds ship a working demo within 2-3 weeks and a fixed-scope pilot in 4-6 weeks, with a working demo every Friday."}},{"@type":"Question","name":"What makes TechGen Labs different?","acceptedAnswer":{"@type":"Answer","text":"One senior team across four practices - AI and automation, design, development and growth - with no handoffs, fixed-scope pilots, and a working demo every Friday."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://techgenlabs.com/","name":"TechGen Labs","publisher":{"@id":"https://techgenlabs.com/#org"}}</script><link rel="stylesheet" href="/assets/enhance.css"><link rel="stylesheet" href="/assets/next.css"><script src="/assets/enhance.js" defer></script><script src="/assets/next.js" defer></script></head>
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="TechGen Labs"><meta name="theme-color" content="#08090c"><link rel="canonical" href="https://techgenlabs.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="TechGen Labs"><meta property="og:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta property="og:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta property="og:url" content="https://techgenlabs.com/"><meta property="og:image" content="https://techgenlabs.com/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta name="twitter:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta name="twitter:image" content="https://techgenlabs.com/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://techgenlabs.com/#org","name":"TechGen Labs","url":"https://techgenlabs.com/","logo":"https://techgenlabs.com/og-cover.png","image":"https://techgenlabs.com/og-cover.png","description":"TechGen Labs is a US digital product studio building AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with 50-500 employees.","foundingDate":"2024","email":"info@techgenlabs.com","slogan":"Built to mean impact.","areaServed":{"@type":"Country","name":"United States"},"knowsAbout":["AI agents","AI agent development","Workflow automation","AI chatbots","Voice AI agents","CRM automation","Custom software development","Web development","Mobile app development","SaaS development","Conversion rate optimization","SEO"],"contactPoint":{"@type":"ContactPoint","email":"info@techgenlabs.com","contactType":"sales","areaServed":"US","availableLanguage":"English"},"sameAs":[]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does TechGen Labs do?","acceptedAnswer":{"@type":"Answer","text":"TechGen Labs is a US digital product studio that builds AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with roughly 50-500 employees."}},{"@type":"Question","name":"Who does TechGen Labs work with?","acceptedAnswer":{"@type":"Answer","text":"Founders, COOs, operations and RevOps leaders at US SMB and mid-market companies (about 50-500 employees) in B2B services, e-commerce and healthcare-adjacent operations."}},{"@type":"Question","name":"How much does an AI agent cost?","acceptedAnswer":{"@type":"Answer","text":"Simple pilots run $5,000-$50,000, mid-tier builds $20,000-$80,000, and advanced multi-agent systems $100,000+. TechGen Labs scopes a fixed-price pilot up front."}},{"@type":"Question","name":"How fast can TechGen Labs ship a project?","acceptedAnswer":{"@type":"Answer","text":"Most builds ship a working demo within 2-3 weeks and a fixed-scope pilot in 4-6 weeks, with a working demo every Friday."}},{"@type":"Question","name":"What makes TechGen Labs different?","acceptedAnswer":{"@type":"Answer","text":"One senior team across four practices - AI and automation, design, development and growth - with no handoffs, fixed-scope pilots, and a working demo every Friday."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://techgenlabs.com/","name":"TechGen Labs","publisher":{"@id":"https://techgenlabs.com/#org"}}</script><link rel="stylesheet" href="/assets/enhance.css"><link rel="stylesheet" href="/assets/next.css"><link rel="stylesheet" href="/assets/engine.css"><script src="/assets/enhance.js" defer></script><script src="/assets/next.js" defer></script></head>
 <body data-theme="slate"><a class="skip-link" href="#main">Skip to content</a>
 <div id="pre"><div class="big" id="preNum">00</div><div class="lab">TechGen Labs · loading</div></div>
 <div class="cur" id="cur"></div>
 
 <nav id="siteNav"><div class="wrap"><a class="logo" href="/"><img src="logo-header.png" alt="TechGenLabs" height="29" style="height:29px;width:auto;display:block"></a><div class="navlinks"><div class="hasmega" id="megaTrig"><button class="navlink">Services ▾</button></div><a class="navlink" href="work.html">Work</a><a class="navlink" href="blog.html">Blog</a><a class="navlink" href="about.html">About</a><a class="navlink" href="contact.html">Contact</a></div><a class="pill" href="contact.html" data-cursor data-mag>Let’s talk</a></div><div class="mega" id="mega"><div class="wrap megawrap"><div class="megacol"><h5>AI & Automation</h5><a href="service-ai-agents.html" data-cursor>AI Agents</a><a href="service-ai-chatbots.html" data-cursor>AI Chatbots</a><a href="service-voice-ai-agents.html" data-cursor>Voice AI Agents</a><a href="service-workflow-automation.html" data-cursor>Workflow Automation</a><a href="service-crm-automation.html" data-cursor>CRM Automation</a><a href="service-lead-generation-systems.html" data-cursor>Lead Generation Systems</a></div><div class="megacol"><h5>Design</h5><a href="service-ui-ux-design.html" data-cursor>UI/UX Design</a><a href="service-product-design.html" data-cursor>Product Design</a><a href="service-website-design.html" data-cursor>Website Design</a><a href="service-mobile-app-design.html" data-cursor>Mobile App Design</a><a href="service-branding.html" data-cursor>Branding</a><a href="service-logo-design.html" data-cursor>Logo Design</a><a href="service-motion-design.html" data-cursor>Motion Design</a><a href="service-design-systems.html" data-cursor>Design Systems</a></div><div class="megacol"><h5>Development</h5><a href="service-saas-development.html" data-cursor>SaaS Development</a><a href="service-web-development.html" data-cursor>Web Development</a><a href="service-mobile-development.html" data-cursor>Mobile Development</a><a href="service-custom-software.html" data-cursor>Custom Software</a><a href="service-api-integrations.html" data-cursor>API Integrations</a></div><div class="megacol"><h5>Growth</h5><a href="service-seo.html" data-cursor>SEO</a><a href="service-conversion-optimization.html" data-cursor>Conversion Optimization</a><a href="service-analytics.html" data-cursor>Analytics</a><a href="service-marketing-automation.html" data-cursor>Marketing Automation</a></div><div class="megafeat"><div class="fk">Featured</div><h4>Systems in production, results on record.</h4><p>How we took 74% of support volume off a team in a single quarter.</p><div><a class="mbtn" href="work.html" data-cursor>View work</a></div></div></div></div></nav>
 
-<header id="main" class="hero">
-  <canvas id="gl"></canvas><canvas id="threads"></canvas>
-  <div class="content"><div class="wrap">
-    <h1><span class="rowline"><span>Built to mean</span></span><br><span class="rowline"><span><span class="swapword" id="swap">impact.</span></span></span></h1>
-    <p class="lede">AI agents, workflow automation and custom software for US companies with 50&ndash;500 employees. Fixed-scope pilots, a working demo every Friday.</p>
-    <div class="ctas"><a class="start btn" href="contact.html" data-cursor>Start a project <i></i></a><a class="alt" href="ai-automation-readiness-checklist.html" data-cursor>Or get the free AI Automation Readiness Checklist &rarr;</a></div>
-  </div></div>
-  <div class="hlabels" id="hlabels" aria-label="Core services">
-    <a class="hl" href="service-ai-agents.html"><i></i><span>AI Agents</span></a>
-    <a class="hl" href="service-workflow-automation.html"><i></i><span>Workflow Automation</span></a>
-    <a class="hl" href="service-custom-software.html"><i></i><span>Custom Software</span></a>
-    <a class="hl" href="service-seo.html"><i></i><span>Growth Systems</span></a>
+<header id="main" class="hero eng" aria-labelledby="engH1">
+  <canvas id="engCv" aria-hidden="true"></canvas>
+  <div class="eng-wrap">
+    <div class="eng-copy">
+      <p class="eng-eyebrow"><span class="eng-dot" aria-hidden="true"></span>The Intelligence Engine <em>· TechGen Labs</em></p>
+      <h1 id="engH1"><span class="ln"><span>AI agents, automation</span></span> <span class="ln"><span>&amp; software that</span></span> <span class="ln"><span class="eng-grad">run your business.</span></span></h1>
+      <p class="eng-lede">AI agents, workflow automation and custom software for US companies with 50&ndash;500 employees. Fixed-scope pilots, a working demo every Friday.</p>
+      <div class="eng-ctas"><a class="eng-btn" href="contact.html" data-cursor>Start a project <i aria-hidden="true">&rarr;</i></a><a class="eng-alt" href="ai-automation-readiness-checklist.html" data-cursor>Free AI Automation Readiness Checklist</a></div>
+    </div>
+    <div class="eng-stage">
+      <div class="eng-anchor" id="engAnchor"><div class="eng-tags" id="engTags"></div></div>
+      <section class="eng-panel" id="engPanel" aria-live="polite" aria-label="Capability demonstration">
+        <div class="ep-head"><span class="ep-idx" id="epIdx">00</span><span class="ep-kicker" id="epKicker">Engine overview</span><span class="ep-sim">Simulated demo</span></div>
+        <h2 class="ep-title" id="epTitle">Seven systems. One intelligence core.</h2>
+        <p class="ep-desc" id="epDesc">Every engagement plugs into the same engine: agents that act, automations that move data, and software built around your operations.</p>
+        <div class="ep-demo" id="epDemo"></div>
+        <a class="ep-cta" id="epCta" href="services.html" data-cursor>See all services <i aria-hidden="true">&rarr;</i></a>
+      </section>
+    </div>
   </div>
-  <div class="vign" aria-hidden="true"></div>
-  <div class="br"><div class="est">◍ Est. 2024 · TechGen Labs</div><p>AI agents, workflow automation, software, web &amp; mobile apps and growth systems — built for US companies scaling without adding headcount.</p></div>
-  <div class="hbar" aria-hidden="true"><div class="hbar-t"><span>Working demo every Friday</span><span>Demo in 2–3 weeks</span><span>Fixed-scope pilot in 4–6 weeks</span><span>Built for 50–500 employee teams</span><span>Working demo every Friday</span><span>Demo in 2–3 weeks</span><span>Fixed-scope pilot in 4–6 weeks</span><span>Built for 50–500 employee teams</span></div></div>
-  <div class="hint"><span class="hk">Press &amp; hold</span><span class="ht">Touch &amp; hold</span> to deploy an agent swarm<br><b>🤖 Drag to steer it</b></div>
-  <div class="scrollcue" aria-hidden="true"><span></span></div>
+  <div class="eng-sysbar">
+    <div class="eng-sys" id="engSys" role="group" aria-label="Explore the engine: choose a capability"></div>
+    <p class="eng-note">Interactive visual demonstration. Not live AI.</p>
+  </div>
 </header>
 
 <section class="marq"><div class="marq-t" id="marq"><span>AI Systems <b>✦</b></span><span>Product Design <b>✦</b></span><span>Branding <b>✦</b></span><span>SaaS Development <b>✦</b></span><span>Motion Design <b>✦</b></span><span>Voice Agents <b>✦</b></span><span>SEO &amp; CRO <b>✦</b></span><span>Design Systems <b>✦</b></span></div></section>
@@ -532,78 +538,6 @@ addEventListener('mousemove',e=>{tX=e.clientX;tY=e.clientY});
 document.addEventListener('mouseover',e=>{if(e.target.closest('[data-cursor]'))cur.classList.add('grow')});
 document.addEventListener('mouseout',e=>{if(e.target.closest('[data-cursor]'))cur.classList.remove('grow')});
 
-/* hero split + swap word */
-document.querySelector('.hero h1');
-const WORDS=["impact.","revenue.","scale.","depth.","growth."];let wi=0;
-function swapWord(){const el=document.getElementById('swap');wi=(wi+1)%WORDS.length;gsap.to(el,{yPercent:-100,opacity:0,duration:.25,ease:'power2.in',onComplete:()=>{el.textContent=WORDS[wi];gsap.fromTo(el,{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:.4,ease:'power3.out'})}});}
-setInterval(()=>{if(!document.hidden)swapWord()},3800);
-
-/* ===== HERO 3D mark ===== */
-(function(){
-  if(!window.THREE){document.getElementById('gl').style.display='none';return;}
-  const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x08090c,.055);const cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);cam.position.z=11;
-  const s=new THREE.Shape();const R=1.35,r=.34;for(let i=0;i<8;i++){const a=(Math.PI/4)*i-Math.PI/2;const rad=i%2===0?R:r;const x=Math.cos(a)*rad,y=Math.sin(a)*rad;i===0?s.moveTo(x,y):s.lineTo(x,y);}s.closePath();
-  let geo=new THREE.ExtrudeGeometry(s,{depth:.7,bevelEnabled:true,bevelThickness:.18,bevelSize:.16,bevelSegments:6,steps:1});geo.center();geo=geo.toNonIndexed();const __pos=geo.attributes.position,__arr=__pos.array,__base=new Float32Array(__arr),__triN=__pos.count/3,__cen=[],__odir=[],__axis=[],__spin=[],__c3=new THREE.Vector3();for(let tt=0;tt<__triN;tt++){const i0=(tt*3)*3;__c3.set((__base[i0]+__base[i0+3]+__base[i0+6])/3,(__base[i0+1]+__base[i0+4]+__base[i0+7])/3,(__base[i0+2]+__base[i0+5]+__base[i0+8])/3);__cen.push(__c3.clone());__odir.push(__c3.clone().normalize());__axis.push(new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize());__spin.push((Math.random()*2-1)*Math.PI*1.4);}
-  const mark=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x0d0f14,metalness:.72,roughness:.32,flatShading:true}));
-  const group=new THREE.Group();group.add(mark);group.position.x=1.7;scene.add(group);
-  const wire=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x6f9ceb,transparent:true,opacity:.18}));mark.add(wire);
-  scene.add(new THREE.AmbientLight(0xffffff,.35));const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-4,5,6);scene.add(key);
-  const rim=new THREE.PointLight(0x6f9ceb,3.2,30);rim.position.set(4,-2,-3);scene.add(rim);
-  const rim2=new THREE.PointLight(0xffffff,1.1,30);rim2.position.set(6,3,2);scene.add(rim2);
-  /* nebula: a slowly turning disc of light around the mark */
-  const NP=innerWidth<760?1600:5200,npos=new Float32Array(NP*3),ncol=new Float32Array(NP*3);
-  const cA=new THREE.Color(accentHex),cW=new THREE.Color(0xffffff);
-  for(let i=0;i<NP;i++){const r=1.9+Math.pow(Math.random(),1.6)*5.2,a=Math.random()*Math.PI*2,arm=Math.floor(Math.random()*3)*2.094,sw=a+arm+r*.55;
-    npos[i*3]=Math.cos(sw)*r+(Math.random()-.5)*.5;npos[i*3+1]=(Math.random()-.5)*(.35+r*.06);npos[i*3+2]=Math.sin(sw)*r+(Math.random()-.5)*.5;
-    const c=cA.clone().lerp(cW,Math.random()*.55);ncol[i*3]=c.r;ncol[i*3+1]=c.g;ncol[i*3+2]=c.b;}
-  const ngeo=new THREE.BufferGeometry();ngeo.setAttribute('position',new THREE.BufferAttribute(npos,3));ngeo.setAttribute('color',new THREE.BufferAttribute(ncol,3));
-  const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
-  const nmat=new THREE.PointsMaterial({size:.055,map:dot,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
-  const neb=new THREE.Points(ngeo,nmat);neb.rotation.x=1.05;neb.rotation.z=.25;group.add(neb);
-  /* halo */
-  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:accentHex,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(6.5,6.5,1);halo.position.z=-1.2;group.add(halo);
-  /* orbit rings with travelling satellites */
-  const rings=[],sats=[];
-  [[2.1,1.15,.3],[2.7,1.35,-.5],[3.25,.95,.9],[3.8,1.25,-.2]].forEach(([R,tx,tz],i)=>{
-    const pts=new THREE.EllipseCurve(0,0,R,R,0,Math.PI*2).getPoints(160).map(p=>new THREE.Vector3(p.x,p.y,0));
-    const ring=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:accentHex,transparent:true,opacity:.22-i*.035,blending:THREE.AdditiveBlending}));
-    const piv=new THREE.Group();piv.rotation.set(tx,0,tz);piv.add(ring);group.add(piv);rings.push(ring);
-    const s=new THREE.Mesh(new THREE.SphereGeometry(.05,12,12),new THREE.MeshBasicMaterial({color:0xffffff}));piv.add(s);
-    sats.push({s,R,piv,ph:[.5,2.1,3.7,5.3][i],sp:.00007+.00002*(3-i)});
-  });
-  const labels=[...document.querySelectorAll('#hlabels .hl')],__v=new THREE.Vector3();
-  setTimeout(()=>labels.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),i*180)),2600);
-  window.__heroExtra=t=>{neb.rotation.y=t*.000045;halo.material.opacity=.45+Math.sin(t*.0012)*.08;
-    sats.forEach((o,i)=>{const a=o.ph+t*o.sp;o.s.position.set(Math.cos(a)*o.R,Math.sin(a)*o.R,0);
-      if(labels[i]){o.s.getWorldPosition(__v);__v.project(cam);const x=(__v.x*.5+.5)*innerWidth,y=(-__v.y*.5+.5)*innerHeight;labels[i].style.transform=`translate(${x+14}px,${y-14}px)`;labels[i].style.zIndex=__v.z<.999?3:2;}});};
-  window.__setAccent=hex=>{const c=new THREE.Color(hex);rim.color=c;wire.material.color=c;halo.material.color=c;rings.forEach(r=>r.material.color=c);const col=ngeo.attributes.color;for(let i=0;i<NP;i++){const k=c.clone().lerp(cW,Math.random()*.55);col.setXYZ(i,k.r,k.g,k.b)}col.needsUpdate=true;};
-  let mx=0,my=0,tmx=0,tmy=0;const __EX={v:0};let __lastE=-1;const __q=new THREE.Quaternion(),__tv=new THREE.Vector3();
-  addEventListener('mousemove',e=>{tmx=(e.clientX/innerWidth-.5);tmy=(e.clientY/innerHeight-.5)});
-  function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;group.position.x=innerWidth<760?0:1.7;cam.updateProjectionMatrix()}resize();addEventListener('resize',resize);
-  var __shk=false,__shkT=0,__burst=false,__bt=null;var __flash=document.createElement('div');__flash.style.cssText='position:fixed;inset:0;z-index:900;background:#dbe6ff;opacity:0;pointer-events:none;mix-blend-mode:screen';document.body.appendChild(__flash);function __lightning(){gsap.killTweensOf(__flash);gsap.timeline().set(__flash,{opacity:0}).to(__flash,{opacity:.9,duration:.05}).to(__flash,{opacity:0,duration:.13}).to(__flash,{opacity:.6,duration:.04}).to(__flash,{opacity:0,duration:.28});}function __shake(){const __hs=document.querySelector('header.hero');if(!__shk){__hs.style.transform='';return;}var amp=__burst?20:Math.min(1,(performance.now()-__shkT)/2500)*12;__hs.style.transform='translate('+((Math.random()-.5)*amp)+'px,'+((Math.random()-.5)*amp)+'px)';requestAnimationFrame(__shake);}window.__markDown=()=>{__burst=false;__shk=true;__shkT=performance.now();__shake();clearTimeout(__bt);__bt=setTimeout(function(){__burst=true;gsap.killTweensOf(__EX);gsap.to(__EX,{v:1,duration:1.25,ease:'power2.out'});__lightning();setTimeout(function(){__shk=false;document.querySelector('header.hero').style.transform='';},520);},2500);};window.__markUp=()=>{clearTimeout(__bt);__shk=false;document.querySelector('header.hero').style.transform='';gsap.killTweensOf(__EX);gsap.to(__EX,{v:0,duration:1.15,ease:'elastic.out(1,.5)'});};function __shatter(e){if(e<0.0008){if(__lastE!==0){__arr.set(__base);__pos.needsUpdate=true;geo.computeVertexNormals();__lastE=0;}return;}__lastE=e;for(let tt=0;tt<__triN;tt++){__q.setFromAxisAngle(__axis[tt],__spin[tt]*e);const C=__cen[tt],D=__odir[tt],ox=D.x*e*2.6,oy=D.y*e*2.6,oz=D.z*e*2.6;for(let k=0;k<3;k++){const o=(tt*3+k)*3;__tv.set(__base[o]-C.x,__base[o+1]-C.y,__base[o+2]-C.z).applyQuaternion(__q);__arr[o]=C.x+__tv.x+ox;__arr[o+1]=C.y+__tv.y+oy;__arr[o+2]=C.z+__tv.z+oz;}}__pos.needsUpdate=true;geo.computeVertexNormals();}
-  (function anim(t){requestAnimationFrame(anim);mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;mark.rotation.y+=.0035+__EX.v*.05;mark.rotation.x=my*.5;group.rotation.y=mx*.6;group.rotation.x=-my*.3;wire.material.opacity=.18*(1-__EX.v);const sc=1+Math.sin(t*.001)*.012;mark.scale.setScalar(mark.scale.x+(sc-mark.scale.x)*.12);__shatter(__EX.v);if(window.__heroExtra)window.__heroExtra(t);cam.position.z+=((innerWidth<760?8.6:7)-cam.position.z)*.02;renderer.render(scene,cam)})(0);
-})();
-
-/* ===== HERO threads ===== */
-(function(){
-  const cv=document.getElementById('threads'),ctx=cv.getContext('2d');let W,H,DPR=Math.min(devicePixelRatio||1,2),threads=[],waves=[];const mouse={x:-9999,y:-9999,down:false};
-  function build(){W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';threads=[];for(let k=0;k<9;k++){const y0=(Math.random()*1.4-.2)*H,ang=(Math.random()*.5-.25);const len=Math.hypot(W,H)*1.3,cx=Math.random()*W,cy=y0,dx=Math.cos(ang),dy=Math.sin(ang),seg=26,pts=[];for(let i=0;i<=seg;i++){const t=(i/seg-.5)*len;pts.push({x:cx+dx*t,y:cy+dy*t,ox:cx+dx*t,oy:cy+dy*t,vx:0,vy:0})}threads.push(pts)}}
-  addEventListener('mousemove',e=>{mouse.x=e.clientX*DPR;mouse.y=e.clientY*DPR});addEventListener('mouseleave',()=>{mouse.x=mouse.y=-9999});
-  function blast(x,y,p){waves.push({x,y,r:8*DPR,max:Math.hypot(W,H),sp:(11+p*8)*DPR,f:(30+p*46)*DPR,life:1})}
-  const __heroEl=document.querySelector('header.hero');addEventListener('mousedown',e=>{const hr=__heroEl.getBoundingClientRect();if(e.button!==0||e.clientY<hr.top||e.clientY>hr.bottom||e.target.closest('a,button,input,textarea,select,nav,.mega,.sw,.hl'))return;if(window.__markDown)window.__markDown()});
-  addEventListener('mouseup',()=>{mouse.down=false;if(window.__markUp)window.__markUp()});
-  let __t0=null;addEventListener('touchstart',e=>{const t=e.touches[0],hr=__heroEl.getBoundingClientRect();if(e.touches.length>1||t.clientY<hr.top||t.clientY>hr.bottom||e.target.closest('a,button,input,textarea,select,nav,.mega,.sw,.hl,.nmenu'))return;__t0={x:t.clientX,y:t.clientY};mouse.x=t.clientX*DPR;mouse.y=t.clientY*DPR;if(window.__markDown)window.__markDown()},{passive:true});
-  addEventListener('touchmove',e=>{if(!__t0)return;const t=e.touches[0];if(Math.hypot(t.clientX-__t0.x,t.clientY-__t0.y)>14){__t0=null;mouse.down=false;mouse.x=mouse.y=-9999;if(window.__markUp)window.__markUp()}else{mouse.x=t.clientX*DPR;mouse.y=t.clientY*DPR}},{passive:true});
-  const __tEnd=()=>{if(!__t0)return;__t0=null;mouse.down=false;mouse.x=mouse.y=-9999;if(window.__markUp)window.__markUp()};addEventListener('touchend',__tEnd);addEventListener('touchcancel',__tEnd);
-  let hT=0;
-  function step(){ctx.clearRect(0,0,W,H);if(mouse.down){hT++;if(hT%8===0)blast(mouse.x,mouse.y,.8)}const Rt=150*DPR,col=accentHex;
-    for(const pts of threads){for(const p of pts){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);if(d<Rt){const f=(1-d/Rt)*3*DPR;p.vx+=(dx/(d||1))*f;p.vy+=(dy/(d||1))*f}for(const w of waves){const wx=p.x-w.x,wy=p.y-w.y,wd=Math.hypot(wx,wy),band=100*DPR;if(Math.abs(wd-w.r)<band){const f=(1-Math.abs(wd-w.r)/band)*w.f*w.life/DPR;p.vx+=(wx/(wd||1))*f;p.vy+=(wy/(wd||1))*f}}p.vx+=(p.ox-p.x)*.03;p.vy+=(p.oy-p.y)*.03;p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy}
-      ctx.strokeStyle=col;ctx.globalAlpha=.16;ctx.lineWidth=DPR*.9;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length-1;i++){const xc=(pts[i].x+pts[i+1].x)/2,yc=(pts[i].y+pts[i+1].y)/2;ctx.quadraticCurveTo(pts[i].x,pts[i].y,xc,yc)}ctx.stroke()}
-    for(const w of waves){ctx.globalAlpha=.22*w.life;ctx.strokeStyle=col;ctx.lineWidth=DPR*1.3;ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,7);ctx.stroke();w.r+=w.sp;w.life-=.014}waves=waves.filter(w=>w.life>0&&w.r<w.max);ctx.globalAlpha=1;requestAnimationFrame(step)}
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){build();addEventListener('resize',build);step()}
-})();
-
 /* ===== SERVICES: build letters + cards ===== */
 const SERVICES=[
   {t:'AI & Automation',d:'Agents, chatbots, voice AI and workflow automation that run operations around the clock.'},
@@ -677,9 +611,9 @@ function initExp(){
   const track=document.getElementById('htrack');if(track){const amt=()=>track.scrollWidth-innerWidth+60;gsap.to(track,{x:()=>-amt(),ease:'none',scrollTrigger:{trigger:'.hsec',start:'top top',end:()=>'+='+amt(),scrub:1,pin:true,invalidateOnRefresh:true}})}
   document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suffix||'',o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:end,duration:1.6,ease:'power2.out',onUpdate:()=>{const n=Math.round(o.v);el.textContent=(n<10?'0'+n:''+n)+suf}})})});
   const marq=document.getElementById('marq');let mx=0,spd=.6,skew=0;marq.innerHTML+=marq.innerHTML;const half=()=>marq.scrollWidth/2;if(lenis)lenis.on('scroll',({velocity})=>{skew=Math.max(-6,Math.min(6,velocity*.35));spd=.6+Math.min(6,Math.abs(velocity)*.25)});(function m(){mx-=spd;if(-mx>=half())mx+=half();skew*=.9;marq.style.transform=`translateX(${mx}px) skewX(${skew}deg)`;requestAnimationFrame(m)})();
-  gsap.utils.toArray('.hero h1 .rowline>span').forEach((s,i)=>gsap.to(s,{y:0,duration:1.1,ease:'power4.out',delay:.1+i*.12}));
+  gsap.from('header.eng h1 .ln>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.1,delay:.1});
   if(window.__procInit)window.__procInit();
-  gsap.from('.hero .lede,.hero .ctas,.hero .br,.hint',{opacity:0,y:16,duration:.9,ease:'power3.out',stagger:.1,delay:.5});
+  gsap.from('.eng-eyebrow,.eng-lede,.eng-ctas,.eng-panel,.eng-sysbar',{opacity:0,y:18,duration:.9,ease:'power3.out',stagger:.09,delay:.35,clearProps:'transform,opacity'});
 }
 setTheme('slate');
 (function(){const pre=document.getElementById('pre'),num=document.getElementById('preNum');
@@ -927,87 +861,7 @@ function t(){var o=m.classList.toggle('open');h.classList.toggle('x',o);document
 h.addEventListener('click',t);
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');h.classList.remove('x');document.documentElement.style.overflow='';});});
 })();
-</script><div class="charge" id="charge" aria-hidden="true"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40"/></svg></div><div class="flash" id="flash" aria-hidden="true"></div>
-<script>/* ===== HERO agent swarm: hold to deploy agents that assemble into a live workflow ===== */
-(function(){
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var hero=document.querySelector('header.hero');if(!hero)return;
-var cv=document.createElement('canvas');cv.className='swarm';cv.setAttribute('aria-hidden','true');hero.appendChild(cv);
-var ctx=cv.getContext('2d'),ring=document.getElementById('charge'),fl=document.getElementById('flash');
-var DPR=Math.min(devicePixelRatio||1,2),W=0,H=0,HR=null;
-function size(){HR=hero.getBoundingClientRect();W=HR.width;H=HR.height;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px'}
-size();addEventListener('resize',size);
-var ROLES=['Intake','Classify','Enrich','Route','Draft','Review','Sync','Notify'];
-var bots=[],packets=[],down=false,t0=0,tUp=0,deployed=false,live=false,px=W*.7,py=H*.5,cx=px,cy=py,raf=0,pulse=[];
-function css(n,d){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||d}
-function rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');var n=parseInt(h,16)||0;return[(n>>16)&255,(n>>8)&255,n&255]}
-function rgba(c,a){return'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
-function pt(x,y){HR=hero.getBoundingClientRect();px=x-HR.left;py=y-HR.top;ring.style.left=x+'px';ring.style.top=y+'px'}
-addEventListener('mousemove',function(e){pt(e.clientX,e.clientY)});
-addEventListener('mousedown',function(e){pt(e.clientX,e.clientY)},true);
-addEventListener('touchstart',function(e){var t=e.touches[0];pt(t.clientX,t.clientY)},{passive:true,capture:true});
-addEventListener('touchmove',function(e){var t=e.touches[0];pt(t.clientX,t.clientY)},{passive:true});
-var tm;
-function start(){down=true;deployed=false;t0=performance.now();cx=px;cy=py;bots=[];packets=[];pulse=[];
-  ring.classList.remove('done');void ring.offsetWidth;ring.classList.add('on');
-  clearTimeout(tm);tm=setTimeout(deploy,2500);if(!live){live=true;raf=requestAnimationFrame(loop)}}
-function stop(){if(!down)return;down=false;tUp=performance.now();clearTimeout(tm);ring.classList.remove('on')}
-function deploy(){if(!down)return;deployed=true;ring.classList.remove('on');ring.classList.add('done');pulse.push({t:performance.now()});
-  fl.style.setProperty('--fx',(cx+HR.left)+'px');fl.style.setProperty('--fy',(cy+HR.top)+'px');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
-  if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
-(function hook(){if(!window.__markDown)return setTimeout(hook,250);window.__markDown=start;window.__markUp=stop})();
-function edges(){var e=[];for(var i=0;i<bots.length-1;i++)e.push([i,i+1]);if(bots.length===8){e.push([7,0]);e.push([1,5]);e.push([3,6])}return e}
-function age(b,now){return now-b.born}
-function drawBot(b,s,A,acc,ink,now,on){
-  var x=b.x,y=b.y;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(now*.003+b.seed)*.12);ctx.globalAlpha=A;
-  ctx.shadowColor=rgba(acc,.9);ctx.shadowBlur=(on?22:12)*DPR;
-  ctx.strokeStyle=rgba(acc,1);ctx.lineWidth=1.4*DPR;ctx.beginPath();ctx.moveTo(0,-s*.85);ctx.lineTo(0,-s*1.45);ctx.stroke();
-  ctx.fillStyle=on?'#fff':rgba(acc,1);ctx.beginPath();ctx.arc(0,-s*1.6,s*.2,0,7);ctx.fill();
-  ctx.fillStyle='rgba(10,12,18,.92)';var w=s*2.3,h=s*1.75,r=s*.5;ctx.beginPath();
-  ctx.moveTo(-w/2+r,-h/2);ctx.arcTo(w/2,-h/2,w/2,h/2,r);ctx.arcTo(w/2,h/2,-w/2,h/2,r);ctx.arcTo(-w/2,h/2,-w/2,-h/2,r);ctx.arcTo(-w/2,-h/2,w/2,-h/2,r);ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.shadowBlur=0;var blink=(Math.sin(now*.004+b.seed*3)>.96)?.15:1;
-  ctx.fillStyle=on?'#fff':rgba(ink,1);ctx.beginPath();ctx.ellipse(-s*.48,0,s*.2,s*.24*blink,0,0,7);ctx.ellipse(s*.48,0,s*.2,s*.24*blink,0,0,7);ctx.fill();
-  ctx.restore();}
-function loop(now){
-  var acc=rgb(css('--accent','#6f9ceb')),ink=rgb(css('--ink','#f0f1f4'));
-  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
-  var mob=W<760,R=mob?Math.min(W*.34,120):Math.min(W*.15,190),s=mob?8:11,el=now-t0;
-  cx+=(px-cx)*.08;cy+=(py-cy)*.08;
-  var ccx=Math.max(R+30,Math.min(W-R-30,cx)),ccy=Math.max(R+40,Math.min(H-R-60,cy));
-  if(down&&bots.length<8&&el>bots.length*130){var a=bots.length;bots.push({x:cx,y:cy,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*14,born:now,role:ROLES[a],seed:Math.random()*6.28,i:a})}
-  var rot=now*.00018,fade=down?1:Math.max(0,1-(now-tUp)/650);
-  bots.forEach(function(b,i){var ang=-Math.PI/2+i*(Math.PI*2/8)+rot,rr=R*(i%2?0.78:1)*(deployed?1.06:1);
-    var tx=down?ccx+Math.cos(ang)*rr:cx,ty=down?ccy+Math.sin(ang)*rr*(mob?1.15:.72)+Math.sin(now*.002+b.seed)*5:cy;
-    b.vx+=(tx-b.x)*.06;b.vy+=(ty-b.y)*.06;b.vx*=.8;b.vy*=.8;b.x+=b.vx;b.y+=b.vy});
-  var E=edges();
-  // hub
-  var hubA=Math.min(1,el/500)*fade;ctx.save();ctx.globalAlpha=hubA;ctx.translate(ccx,ccy);
-  ctx.strokeStyle=rgba(acc,.5);ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.lineDashOffset=-now*.02;ctx.beginPath();ctx.arc(0,0,s*2.6,0,7);ctx.stroke();ctx.setLineDash([]);
-  ctx.rotate(now*.0006);ctx.beginPath();for(var k=0;k<6;k++){var aa=k*Math.PI/3;ctx[k?'lineTo':'moveTo'](Math.cos(aa)*s*1.7,Math.sin(aa)*s*1.7)}ctx.closePath();
-  ctx.fillStyle=deployed?rgba(acc,.95):'rgba(10,12,18,.9)';ctx.shadowColor=rgba(acc,1);ctx.shadowBlur=(deployed?30:14)*DPR;ctx.fill();ctx.strokeStyle=rgba(acc,1);ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
-  ctx.save();ctx.globalAlpha=hubA;ctx.fillStyle=deployed?'#08090c':rgba(ink,1);ctx.font='700 '+(s*.95)+'px "Space Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('AI',ccx,ccy+.5);ctx.restore();
-  // spokes from hub
-  bots.forEach(function(b){var g=Math.min(1,(age(b,now)-250)/400);if(g<=0)return;ctx.globalAlpha=.16*fade*g;ctx.strokeStyle=rgba(acc,1);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ccx,ccy);ctx.lineTo(ccx+(b.x-ccx)*g,ccy+(b.y-ccy)*g);ctx.stroke()});
-  // workflow edges
-  E.forEach(function(e,k){var A=bots[e[0]],B=bots[e[1]];var g=Math.min(1,(Math.min(age(A,now),age(B,now))-450)/450);if(g<=0)return;
-    ctx.globalAlpha=(deployed?.85:.5)*fade;ctx.strokeStyle=rgba(acc,1);ctx.lineWidth=(deployed?1.8:1.2);ctx.shadowColor=rgba(acc,1);ctx.shadowBlur=deployed?10*DPR:0;
-    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(A.x+(B.x-A.x)*g,A.y+(B.y-A.y)*g);ctx.stroke();ctx.shadowBlur=0;
-    if(g>=1&&down&&Math.random()<(deployed?.16:.035))packets.push({e:k,s:0,sp:deployed?.03+Math.random()*.02:.012+Math.random()*.01})});
-  // packets
-  packets=packets.filter(function(p){var e=E[p.e];if(!e)return false;var A=bots[e[0]],B=bots[e[1]];p.s+=p.sp;if(p.s>1)return false;
-    var x=A.x+(B.x-A.x)*p.s,y=A.y+(B.y-A.y)*p.s;ctx.globalAlpha=fade;ctx.fillStyle='#fff';ctx.shadowColor=rgba(acc,1);ctx.shadowBlur=12*DPR;ctx.beginPath();ctx.arc(x,y,deployed?2.4:1.8,0,7);ctx.fill();ctx.shadowBlur=0;return true});
-  // bots + labels
-  bots.forEach(function(b){var ag=age(b,now),A=Math.min(1,ag/220)*fade,on=deployed&&Math.sin(now*.012+b.i)>.2;drawBot(b,s,A,acc,ink,now,on);
-    var la=Math.min(1,(ag-700)/400)*fade;if(la>0){ctx.globalAlpha=la*.85;ctx.fillStyle=deployed?rgba(ink,1):rgba(ink,.6);ctx.font=(mob?8:9.5)+'px "Space Mono",monospace';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(b.role.toUpperCase(),b.x,b.y+s*1.35)}});
-  // deploy pulse + caption
-  pulse=pulse.filter(function(p){var q=(now-p.t)/1100;if(q>1)return false;ctx.globalAlpha=(1-q)*fade;ctx.strokeStyle=rgba(acc,1);ctx.lineWidth=2;ctx.beginPath();ctx.arc(ccx,ccy,s*2+q*R*1.9,0,7);ctx.stroke();return true});
-  if(deployed){var ca=Math.min(1,(el-2500)/300)*fade;ctx.globalAlpha=ca;ctx.font='700 '+(mob?9:10.5)+'px "Space Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';
-    var txt='WORKFLOW LIVE · 8 AGENTS',tw=ctx.measureText(txt).width+26,ty=ccy+R*(mob?1.15:.72)+s*4.2;ctx.fillStyle='rgba(10,12,18,.88)';ctx.strokeStyle=rgba(acc,.8);ctx.lineWidth=1;
-    ctx.beginPath();ctx.roundRect?ctx.roundRect(ccx-tw/2,ty-12,tw,24,12):ctx.rect(ccx-tw/2,ty-12,tw,24);ctx.fill();ctx.stroke();
-    ctx.fillStyle=rgba(acc,1);ctx.beginPath();ctx.arc(ccx-tw/2+11,ty,3,0,7);ctx.fill();ctx.fillStyle=rgba(ink,1);ctx.fillText(txt,ccx+5,ty+.5)}
-  ctx.globalAlpha=1;
-  if(!down&&fade<=0){ctx.clearRect(0,0,W,H);bots=[];packets=[];live=false;return}
-  raf=requestAnimationFrame(loop)}
-})();</script>
+</script>
+<script src="/assets/engine.js"></script>
 </body>
 </html>
