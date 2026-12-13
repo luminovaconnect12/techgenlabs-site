@@ -234,8 +234,100 @@ html.rm .words{position:static!important;display:block;padding:0 clamp(1.25rem,4
 html.rm .scards{position:static!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;padding:2rem clamp(1.25rem,4vw,3.5rem) 0}
 html.rm .scard{position:static!important;width:auto!important;opacity:1!important;transform:none!important;border:1px solid var(--line);border-radius:1rem;padding:1.4rem;background:var(--surface)}
 html.rm .hsec{height:auto;overflow-x:auto}html.rm .htrack{position:static;padding-block:6rem 3rem}html.rm .hhead{position:static;padding-top:2rem}
+/* ===== next-gen sections ===== */
+.dl{color:var(--mist);max-width:46ch;margin-top:1.3rem;font-size:1.05rem}
+/* agent demo */
+.demo{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.demo::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%);pointer-events:none}
+.demo-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center;position:relative}
+.dtabs{display:flex;flex-direction:column;gap:.5rem;margin-top:2.2rem;max-width:26rem}
+.dtabs button{display:flex;align-items:center;gap:1rem;text-align:left;background:transparent;border:1px solid var(--line-2);border-radius:14px;padding:1rem 1.2rem;color:var(--mist);font:500 1.02rem var(--display);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
+.dtabs button b{font:400 .7rem var(--mono);letter-spacing:.12em;color:var(--dim)}
+.dtabs button:hover{color:var(--ink);transform:translateX(4px)}
+.dtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dtabs button[aria-selected=true] b{color:var(--accent)}
+.dsteps{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.6rem}
+.dsteps li{font:400 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:.4rem .7rem;transition:.3s}
+.dsteps li.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.dsteps li.done{color:var(--ink);border-color:var(--line-2)}
+.console{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,#fff 2%),var(--surface));border:1px solid var(--line-2);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset,0 0 80px -30px color-mix(in srgb,var(--accent) 50%,transparent)}
+.ch{display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.dots i:first-child{background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.ct{font:400 .72rem var(--mono);letter-spacing:.08em;color:var(--mist);flex:1}
+.replay{background:none;border:1px solid var(--line-2);border-radius:999px;color:var(--ink);font:400 .68rem var(--mono);letter-spacing:.08em;padding:.4rem .8rem;cursor:pointer}
+.replay:hover{background:var(--ink);color:var(--bg)}
+.cb{height:440px;overflow:auto;padding:1.2rem 1.2rem 1.6rem;display:flex;flex-direction:column;gap:.75rem;scroll-behavior:smooth}
+.cf{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1.1rem;border-top:1px solid var(--line);font:400 .66rem var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+#cstat{color:var(--accent)}
+.msg{max-width:88%;padding:.85rem 1rem;border-radius:14px;font-size:.92rem;line-height:1.5;animation:min .5s var(--ease) both}
+.msg.in{align-self:flex-start;background:var(--bg);border:1px solid var(--line-2)}
+.msg.in small{display:block;font:400 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+.msg.out{align-self:flex-end;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.think{align-self:flex-start;font:400 .76rem var(--mono);color:var(--mist);display:flex;gap:.6rem;align-items:center;animation:min .4s var(--ease) both}
+.think::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.tool{align-self:stretch;font:400 .76rem/1.6 var(--mono);background:#050608;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;color:#b9c2d0;animation:min .4s var(--ease) both;overflow-wrap:anywhere}
+.tool .k{color:var(--accent)}.tool .ok{color:#3fb98f}
+.appr{align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;border:1px dashed color-mix(in srgb,var(--accent) 60%,transparent);border-radius:14px;padding:.9rem 1rem;animation:min .4s var(--ease) both}
+.appr p{font-size:.88rem;color:var(--ink)}.appr p small{display:block;color:var(--mist);font-size:.78rem}
+.appr button{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.6rem 1.1rem;font:600 .82rem var(--body);cursor:pointer;transition:transform .2s}
+.appr button:hover{transform:scale(1.04)}
+.appr.done{border-style:solid;border-color:#3fb98f}
+.donex{align-self:center;font:400 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#3fb98f;padding:.4rem .9rem;border:1px solid #3fb98f;border-radius:999px;animation:min .4s var(--ease) both}
+.typing{display:inline-flex;gap:4px}.typing i{width:5px;height:5px;border-radius:50%;background:var(--mist);animation:tdot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes min{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.cb{height:400px}.dtabs{flex-direction:row;flex-wrap:wrap;max-width:none}.dtabs button{flex:1 1 auto}}
+/* capabilities */
+.caps{border-top:1px solid var(--line)}
+.caps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.caps-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch}
+.caps-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.caps-list button{display:flex;align-items:baseline;gap:1.4rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:1.5rem 0;color:var(--dim);font:500 clamp(1.9rem,3.8vw,3.4rem)/1 var(--display);letter-spacing:-.03em;cursor:pointer;transition:color .35s,padding .45s var(--ease)}
+.caps-list button span{font:400 .72rem var(--mono);letter-spacing:.14em;color:var(--dim);transform:translateY(-.9em)}
+.caps-list button:hover{color:var(--mist);padding-left:.6rem}
+.caps-list button[aria-selected=true]{color:var(--ink);padding-left:1rem}
+.caps-list button[aria-selected=true] span{color:var(--accent)}
+.caps-panels{position:relative;min-height:470px}
+.cpanel{position:absolute;inset:0;border:1px solid var(--line-2);border-radius:24px;background:var(--surface);padding:clamp(1.4rem,3vw,2.4rem);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(16px) scale(.985);transition:opacity .5s,transform .6s var(--ease),visibility .5s}
+.cpanel.on{opacity:1;visibility:visible;transform:none}
+.cviz{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+.cpanel>*:not(.cviz){position:relative}
+.cdesc{font:500 clamp(1.25rem,1.9vw,1.6rem)/1.3 var(--display);letter-spacing:-.01em;max-width:30ch;margin-top:auto}
+.clinks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.clinks a{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:999px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);font-size:.88rem;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.clinks a i{font-style:normal;color:var(--accent);transition:transform .25s}
+.clinks a:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.clinks a:hover i{color:var(--on-accent);transform:translate(2px,-2px)}
+@media(max-width:900px){.caps-grid{grid-template-columns:1fr}.caps-list{flex-direction:row;overflow-x:auto;border:0;gap:.5rem}.caps-list button{font-size:1.05rem;border:1px solid var(--line-2);border-radius:999px;padding:.7rem 1rem;white-space:nowrap}.caps-list button span{display:none}.caps-list button[aria-selected=true]{background:var(--ink);color:var(--bg);padding-left:1rem}.caps-panels{min-height:440px}}
+/* process */
+.proc2{border-top:1px solid var(--line)}
+.ptrack{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:4rem;padding-top:3rem}
+.pline{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line-2);border-radius:2px;overflow:hidden}
+.pline i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),#fff);transform-origin:left;transform:scaleX(0)}
+.pstep{position:relative}
+.pdot{position:absolute;top:-3rem;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 14%,transparent)}
+.pw{font:400 .74rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.pstep h4{font:500 clamp(1.4rem,2.2vw,1.9rem)/1.1 var(--display);letter-spacing:-.02em;margin:.7rem 0 .6rem}
+.pstep p{color:var(--mist);font-size:.95rem;max-width:30ch}
+@media(max-width:900px){.ptrack{grid-template-columns:1fr 1fr;row-gap:3.5rem}.pline{display:none}.pdot{top:-2rem}}
+@media(max-width:560px){.ptrack{grid-template-columns:1fr}}
+/* pricing */
+.price{border-top:1px solid var(--line);position:relative;overflow:hidden}
+.price-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.tiers{display:flex;flex-direction:column;gap:1rem}
+.tier{display:grid;grid-template-columns:200px minmax(0,1fr);gap:1.4rem;align-items:center;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.tt h4{font:500 1.15rem var(--display)}.tt span{font-size:.8rem;color:var(--mist)}
+.tb{position:relative;height:46px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.tb i{position:absolute;top:4px;bottom:4px;left:var(--a);width:calc(var(--b) - var(--a));border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,transparent),var(--accent));display:flex;align-items:center;padding:0 .8rem;transform-origin:left;transform:scaleX(var(--s,0));transition:transform 1.1s var(--ease)}
+.tb i.hot{background:linear-gradient(90deg,var(--accent),#fff)}
+.tb i b{font:600 .85rem var(--mono);color:var(--on-accent);white-space:nowrap}
+.tiers.in .tb i{--s:1}
+.taxis{display:flex;justify-content:space-between;margin-left:calc(200px + 2.6rem);margin-right:1.2rem;font:400 .66rem var(--mono);color:var(--dim)}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr}.tier{grid-template-columns:1fr;gap:.6rem}.taxis{margin-left:1.2rem}}
+@media(prefers-reduced-motion:reduce){.tb i{transform:none;transition:none}.pline i{transform:none}.msg,.think,.tool,.appr,.donex{animation:none}}
 </style>
-<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="TechGen Labs"><meta name="theme-color" content="#08090c"><link rel="canonical" href="https://techgenlabs.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="TechGen Labs"><meta property="og:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta property="og:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta property="og:url" content="https://techgenlabs.com/"><meta property="og:image" content="https://techgenlabs.com/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta name="twitter:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta name="twitter:image" content="https://techgenlabs.com/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://techgenlabs.com/#org","name":"TechGen Labs","url":"https://techgenlabs.com/","logo":"https://techgenlabs.com/og-cover.png","image":"https://techgenlabs.com/og-cover.png","description":"TechGen Labs is a US digital product studio building AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with 50-500 employees.","foundingDate":"2024","email":"info@techgenlabs.com","slogan":"Built to mean impact.","areaServed":{"@type":"Country","name":"United States"},"knowsAbout":["AI agents","AI agent development","Workflow automation","AI chatbots","Voice AI agents","CRM automation","Custom software development","Web development","Mobile app development","SaaS development","Conversion rate optimization","SEO"],"contactPoint":{"@type":"ContactPoint","email":"info@techgenlabs.com","contactType":"sales","areaServed":"US","availableLanguage":"English"},"sameAs":[]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does TechGen Labs do?","acceptedAnswer":{"@type":"Answer","text":"TechGen Labs is a US digital product studio that builds AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with roughly 50-500 employees."}},{"@type":"Question","name":"Who does TechGen Labs work with?","acceptedAnswer":{"@type":"Answer","text":"Founders, COOs, operations and RevOps leaders at US SMB and mid-market companies (about 50-500 employees) in B2B services, e-commerce and healthcare-adjacent operations."}},{"@type":"Question","name":"How much does an AI agent cost?","acceptedAnswer":{"@type":"Answer","text":"Simple pilots run $5,000-$50,000, mid-tier builds $20,000-$80,000, and advanced multi-agent systems $100,000+. TechGen Labs scopes a fixed-price pilot up front."}},{"@type":"Question","name":"How fast can TechGen Labs ship a project?","acceptedAnswer":{"@type":"Answer","text":"Most builds ship a working demo within 2-3 weeks and a fixed-scope pilot in 4-6 weeks, with a working demo every Friday."}},{"@type":"Question","name":"What makes TechGen Labs different?","acceptedAnswer":{"@type":"Answer","text":"One senior team across four practices - AI and automation, design, development and growth - with no handoffs, fixed-scope pilots, and a working demo every Friday."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://techgenlabs.com/","name":"TechGen Labs","publisher":{"@id":"https://techgenlabs.com/#org"}}</script><link rel="stylesheet" href="/assets/enhance.css"><script src="/assets/enhance.js" defer></script></head>
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="TechGen Labs"><meta name="theme-color" content="#08090c"><link rel="canonical" href="https://techgenlabs.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="TechGen Labs"><meta property="og:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta property="og:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta property="og:url" content="https://techgenlabs.com/"><meta property="og:image" content="https://techgenlabs.com/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Agents, Workflow Automation & Growth Systems | TechGen Labs"><meta name="twitter:description" content="TechGen Labs builds AI agents, workflow automation, custom software, web &amp; mobile apps and growth systems for US companies (50–500 employees). Fixed-scope pilots, a working demo every Friday."><meta name="twitter:image" content="https://techgenlabs.com/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://techgenlabs.com/#org","name":"TechGen Labs","url":"https://techgenlabs.com/","logo":"https://techgenlabs.com/og-cover.png","image":"https://techgenlabs.com/og-cover.png","description":"TechGen Labs is a US digital product studio building AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with 50-500 employees.","foundingDate":"2024","email":"info@techgenlabs.com","slogan":"Built to mean impact.","areaServed":{"@type":"Country","name":"United States"},"knowsAbout":["AI agents","AI agent development","Workflow automation","AI chatbots","Voice AI agents","CRM automation","Custom software development","Web development","Mobile app development","SaaS development","Conversion rate optimization","SEO"],"contactPoint":{"@type":"ContactPoint","email":"info@techgenlabs.com","contactType":"sales","areaServed":"US","availableLanguage":"English"},"sameAs":[]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does TechGen Labs do?","acceptedAnswer":{"@type":"Answer","text":"TechGen Labs is a US digital product studio that builds AI agents, workflow automation, custom software, web and mobile apps, branding and growth systems for companies with roughly 50-500 employees."}},{"@type":"Question","name":"Who does TechGen Labs work with?","acceptedAnswer":{"@type":"Answer","text":"Founders, COOs, operations and RevOps leaders at US SMB and mid-market companies (about 50-500 employees) in B2B services, e-commerce and healthcare-adjacent operations."}},{"@type":"Question","name":"How much does an AI agent cost?","acceptedAnswer":{"@type":"Answer","text":"Simple pilots run $5,000-$50,000, mid-tier builds $20,000-$80,000, and advanced multi-agent systems $100,000+. TechGen Labs scopes a fixed-price pilot up front."}},{"@type":"Question","name":"How fast can TechGen Labs ship a project?","acceptedAnswer":{"@type":"Answer","text":"Most builds ship a working demo within 2-3 weeks and a fixed-scope pilot in 4-6 weeks, with a working demo every Friday."}},{"@type":"Question","name":"What makes TechGen Labs different?","acceptedAnswer":{"@type":"Answer","text":"One senior team across four practices - AI and automation, design, development and growth - with no handoffs, fixed-scope pilots, and a working demo every Friday."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://techgenlabs.com/","name":"TechGen Labs","publisher":{"@id":"https://techgenlabs.com/#org"}}</script><link rel="stylesheet" href="/assets/enhance.css"><link rel="stylesheet" href="/assets/next.css"><script src="/assets/enhance.js" defer></script><script src="/assets/next.js" defer></script></head>
 <body data-theme="slate"><a class="skip-link" href="#main">Skip to content</a>
 <div id="pre"><div class="big" id="preNum">00</div><div class="lab">TechGen Labs · loading</div></div>
 <div class="cur" id="cur"></div>
@@ -286,6 +378,45 @@ html.rm .hsec{height:auto;overflow-x:auto}html.rm .htrack{position:static;paddin
   </div>
 </section>
 
+<!-- AGENT IN ACTION -->
+<section class="pad demo" id="demo"><div class="wrap demo-grid">
+  <div class="demo-copy">
+    <span class="eyebrow rv">See it work</span>
+    <h2 class="big rv" style="margin-top:1.3rem">Watch an agent <span class="serif">do the work.</span></h2>
+    <p class="rv dl">An AI agent doesn&rsquo;t just reply. It reads the request, checks your systems, takes the action and asks a person before anything sensitive goes out. Pick a workflow and run it.</p>
+    <div class="dtabs rv" id="dtabs" role="tablist" aria-label="Example workflows">
+      <button role="tab" aria-selected="true" data-s="0"><b>01</b>Support ticket</button>
+      <button role="tab" aria-selected="false" data-s="1"><b>02</b>Inbound lead</button>
+      <button role="tab" aria-selected="false" data-s="2"><b>03</b>Supplier invoice</button>
+    </div>
+    <ul class="dsteps rv" id="dsteps"><li>Read &amp; classify</li><li>Check your systems</li><li>Prepare the action</li><li>Human approval</li><li>Done &amp; logged</li></ul>
+  </div>
+  <div class="console rv" id="console" aria-live="polite">
+    <div class="ch"><span class="dots"><i></i><i></i><i></i></span><span class="ct" id="ctitle">agent run · support ticket</span><button class="replay" id="replay" type="button">Replay ↻</button></div>
+    <div class="cb" id="cbody"></div>
+    <div class="cf"><span>Illustrative example. Not client data.</span><span id="cstat">ready</span></div>
+  </div>
+</div></section>
+
+<!-- CAPABILITIES EXPLORER -->
+<section class="pad caps" id="capabilities"><div class="wrap">
+  <div class="caps-head"><div><span class="eyebrow rv">Capabilities</span><h2 class="big rv" style="margin-top:1.3rem">Everything an operation needs, <span class="serif">under one roof.</span></h2></div><a class="pill rv" href="services.html" data-cursor>All 23 services →</a></div>
+  <div class="caps-grid">
+    <div class="caps-list" role="tablist" aria-label="Practices" id="capsList">
+      <button role="tab" aria-selected="true" data-c="0"><span>01</span>AI &amp; Automation</button>
+      <button role="tab" aria-selected="false" data-c="1"><span>02</span>Design</button>
+      <button role="tab" aria-selected="false" data-c="2"><span>03</span>Development</button>
+      <button role="tab" aria-selected="false" data-c="3"><span>04</span>Growth</button>
+    </div>
+    <div class="caps-panels">
+      <div class="cpanel on" data-c="0"><canvas class="cviz" data-v="0"></canvas><p class="cdesc">Agents, chatbots, voice AI and workflow automation that run operations around the clock.</p><div class="clinks"><a href="service-ai-agents.html" data-cursor>AI Agents<i>↗</i></a><a href="service-ai-chatbots.html" data-cursor>AI Chatbots<i>↗</i></a><a href="service-voice-ai-agents.html" data-cursor>Voice AI Agents<i>↗</i></a><a href="service-workflow-automation.html" data-cursor>Workflow Automation<i>↗</i></a><a href="service-crm-automation.html" data-cursor>CRM Automation<i>↗</i></a><a href="service-lead-generation-systems.html" data-cursor>Lead Generation Systems<i>↗</i></a></div></div>
+      <div class="cpanel" data-c="1"><canvas class="cviz" data-v="1"></canvas><p class="cdesc">UI/UX, product design, branding and motion &mdash; crafted to convert and endure.</p><div class="clinks"><a href="service-ui-ux-design.html" data-cursor>UI/UX Design<i>↗</i></a><a href="service-product-design.html" data-cursor>Product Design<i>↗</i></a><a href="service-website-design.html" data-cursor>Website Design<i>↗</i></a><a href="service-mobile-app-design.html" data-cursor>Mobile App Design<i>↗</i></a><a href="service-branding.html" data-cursor>Branding<i>↗</i></a><a href="service-logo-design.html" data-cursor>Logo Design<i>↗</i></a><a href="service-motion-design.html" data-cursor>Motion Design<i>↗</i></a><a href="service-design-systems.html" data-cursor>Design Systems<i>↗</i></a></div></div>
+      <div class="cpanel" data-c="2"><canvas class="cviz" data-v="2"></canvas><p class="cdesc">Web, SaaS, mobile and custom software built to scale, with integrations wired into your stack.</p><div class="clinks"><a href="service-saas-development.html" data-cursor>SaaS Development<i>↗</i></a><a href="service-web-development.html" data-cursor>Web Development<i>↗</i></a><a href="service-mobile-development.html" data-cursor>Mobile Development<i>↗</i></a><a href="service-custom-software.html" data-cursor>Custom Software<i>↗</i></a><a href="service-api-integrations.html" data-cursor>API Integrations<i>↗</i></a></div></div>
+      <div class="cpanel" data-c="3"><canvas class="cviz" data-v="3"></canvas><p class="cdesc">SEO, CRO, analytics and marketing automation that compound.</p><div class="clinks"><a href="service-seo.html" data-cursor>SEO<i>↗</i></a><a href="service-conversion-optimization.html" data-cursor>Conversion Optimization<i>↗</i></a><a href="service-analytics.html" data-cursor>Analytics<i>↗</i></a><a href="service-marketing-automation.html" data-cursor>Marketing Automation<i>↗</i></a></div></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="hsec" id="work">
   <div class="hhead"><div class="wrap"><span class="eyebrow">Selected work — scroll →</span></div></div>
   <div class="htrack" id="htrack">
@@ -303,6 +434,18 @@ html.rm .hsec{height:auto;overflow-x:auto}html.rm .htrack{position:static;paddin
   <div class="st"><div class="n" data-count="90" data-suffix="+">90+</div><div class="l">Lighthouse on every site</div></div>
 </div></section>
 
+<!-- PROCESS -->
+<section class="pad proc2" id="process"><div class="wrap">
+  <span class="eyebrow rv">How we work</span>
+  <h2 class="big rv" style="margin-top:1.3rem">From first call to <span class="serif">production,</span> in weeks.</h2>
+  <div class="ptrack"><div class="pline"><i id="pfill"></i></div>
+    <div class="pstep rv"><span class="pdot"></span><span class="pw">30 min</span><h4>Scoping call</h4><p>We map where AI, design and engineering create the most leverage &mdash; and give you the roadmap either way.</p></div>
+    <div class="pstep rv"><span class="pdot"></span><span class="pw">2&ndash;3 weeks</span><h4>Working demo</h4><p>Most builds ship a working demo within two to three weeks.</p></div>
+    <div class="pstep rv"><span class="pdot"></span><span class="pw">4&ndash;6 weeks</span><h4>Fixed-scope pilot</h4><p>A fixed-price pilot, scoped up front, live in four to six weeks.</p></div>
+    <div class="pstep rv"><span class="pdot"></span><span class="pw">Every Friday</span><h4>A demo you can click</h4><p>You see working software before committing further. No status decks.</p></div>
+  </div>
+</div></section>
+
 <section class="pad tsec"><div class="wrap" style="display:grid;grid-template-columns:200px 1fr;gap:3rem">
   <div><span class="eyebrow rv" style="display:block;margin-bottom:1.4rem">Client stories</span>
     <div class="tabs" id="tabs">
@@ -314,6 +457,17 @@ html.rm .hsec{height:auto;overflow-x:auto}html.rm .htrack{position:static;paddin
     <div class="who rv" id="tWho">— VP Customer Ops · Meridian Commerce</div>
   </div>
 </div></section>
+<!-- PRICING -->
+<section class="pad price" id="pricing"><div class="wrap price-grid">
+  <div><span class="eyebrow rv">What it costs</span><h2 class="big rv" style="margin-top:1.3rem">Clear ranges. <span class="serif">Fixed-price</span> pilots.</h2><p class="rv dl">We scope a fixed-price pilot up front &mdash; no open-ended retainer to start. Most companies begin with one high-volume workflow.</p><a class="pill solid rv" href="ai-agent-cost-2026.html" data-cursor style="display:inline-block;margin-top:2rem">Read the 2026 pricing guide →</a></div>
+  <div class="tiers" id="tiers">
+    <div class="tier rv"><div class="tt"><h4>Simple pilot</h4><span>single-purpose agent</span></div><div class="tb"><i style="--a:3.3%;--b:33.3%"><b>$5K&ndash;$50K</b></i></div></div>
+    <div class="tier rv"><div class="tt"><h4>Mid-tier build</h4><span>memory, workflows, 2&ndash;4 integrations</span></div><div class="tb"><i style="--a:13.3%;--b:53.3%"><b>$20K&ndash;$80K</b></i></div></div>
+    <div class="tier rv"><div class="tt"><h4>Multi-agent system</h4><span>advanced, cross-team</span></div><div class="tb"><i class="hot" style="--a:66.7%;--b:100%"><b>$100K+</b></i></div></div>
+    <div class="taxis" aria-hidden="true"><span>$0</span><span>$50K</span><span>$100K</span><span>$150K+</span></div>
+  </div>
+</div></section>
+
 
 <section class="pad" style="border-top:1px solid rgba(240,241,244,.08)"><div class="wrap" style="max-width:62rem;margin-inline:auto"><h2 style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:clamp(1.6rem,3.5vw,2.4rem);letter-spacing:-.02em;line-height:1.12;color:#f0f1f4;margin-bottom:1rem">AI automation &amp; growth systems for US companies</h2><p style="font-family:'Inter',system-ui,sans-serif;color:#969ba6;font-size:1.12rem;line-height:1.6;max-width:66ch;margin-bottom:1.1rem">TechGen Labs is a United States digital product studio building <a href="service-ai-agents.html" style="color:#6f9ceb;text-decoration:underline;text-underline-offset:3px">AI agents</a>, <a href="service-workflow-automation.html" style="color:#6f9ceb;text-decoration:underline;text-underline-offset:3px">workflow automation</a>, custom software, web &amp; mobile apps, branding and growth systems. We work with founders, COOs, operations and RevOps leaders at companies of roughly 50–500 employees who need to scale output without adding headcount — starting with a fixed-scope pilot and a working demo every Friday.</p><p style="font-family:'Inter',system-ui,sans-serif;color:#969ba6;font-size:1.05rem;line-height:1.6;max-width:66ch">New here? Read <a href="ai-agent-cost-2026.html" style="color:#6f9ceb;text-decoration:underline;text-underline-offset:3px">how much an AI agent costs in 2026</a>, the difference between an <a href="ai-agent-vs-chatbot.html" style="color:#6f9ceb;text-decoration:underline;text-underline-offset:3px">AI agent and a chatbot</a>, or take the free <a href="ai-automation-readiness-checklist.html" style="color:#6f9ceb;text-decoration:underline;text-underline-offset:3px">AI Automation Readiness Checklist</a>.</p></div></section><section class="pad" style="padding-top:0"><div class="wrap" style="max-width:62rem;margin-inline:auto"><h2 style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:clamp(1.6rem,3.5vw,2.4rem);letter-spacing:-.02em;color:#f0f1f4;margin-bottom:1.2rem">Frequently asked questions</h2><div style="border-top:1px solid rgba(240,241,244,.08)"><details style="border-bottom:1px solid rgba(240,241,244,.08);padding:1.1rem 0"><summary style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:1.12rem;color:#f0f1f4;cursor:pointer">What does TechGen Labs do?</summary><p style="font-family:'Inter',system-ui,sans-serif;color:#969ba6;margin-top:.7rem;line-height:1.6;max-width:70ch">TechGen Labs is a US digital product studio that builds AI agents, workflow automation, custom software, web &amp; mobile apps, branding and growth systems for companies with roughly 50–500 employees.</p></details><details style="border-bottom:1px solid rgba(240,241,244,.08);padding:1.1rem 0"><summary style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:1.12rem;color:#f0f1f4;cursor:pointer">Who does TechGen Labs work with?</summary><p style="font-family:'Inter',system-ui,sans-serif;color:#969ba6;margin-top:.7rem;line-height:1.6;max-width:70ch">Founders, COOs, operations and RevOps leaders at US SMB and mid-market companies (about 50–500 employees) in B2B services, e-commerce and healthcare-adjacent operations.</p></details><details style="border-bottom:1px solid rgba(240,241,244,.08);padding:1.1rem 0"><summary style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:1.12rem;color:#f0f1f4;cursor:pointer">How much does an AI agent cost?</summary><p style="font-family:'Inter',system-ui,sans-serif;color:#969ba6;margin-top:.7rem;line-height:1.6;max-width:70ch">Simple pilots run $5K–$50K, mid-tier builds $20K–$80K, and advanced multi-agent systems $100K+. We scope a fixed-price pilot up front — see the full <a href="ai-agent-cost-2026.html" style="color:#6f9ceb;text-decoration:underline;text-underline-offset:3px">2026 AI agent pricing guide</a>.</p></details><details style="border-bottom:1px solid rgba(240,241,244,.08);padding:1.1rem 0"><summary style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:1.12rem;color:#f0f1f4;cursor:pointer">How fast can you ship a project?</summary><p style="font-family:'Inter',system-ui,sans-serif;color:#969ba6;margin-top:.7rem;line-height:1.6;max-width:70ch">Most builds ship a working demo within 2–3 weeks and a fixed-scope pilot in 4–6 weeks, with a working demo every Friday so you see progress before committing further.</p></details><details style="border-bottom:1px solid rgba(240,241,244,.08);padding:1.1rem 0"><summary style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:1.12rem;color:#f0f1f4;cursor:pointer">What makes TechGen Labs different?</summary><p style="font-family:'Inter',system-ui,sans-serif;color:#969ba6;margin-top:.7rem;line-height:1.6;max-width:70ch">One senior team across four practices — AI &amp; automation, design, development and growth — with no handoffs, fixed-scope pilots, and a working demo every Friday.</p></details></div></div></section><section class="pad cta"><div class="wrap">
   <span class="eyebrow rv" style="display:block;margin-bottom:1.4rem">Let’s talk</span>
@@ -482,7 +636,7 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
 const RM_HOME=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function initExp(){
   gsap.registerPlugin(ScrollTrigger);let lenis;
-  if(RM_HOME){document.documentElement.classList.add('rm');document.querySelectorAll('[data-count]').forEach(el=>{el.textContent=el.dataset.count+(el.dataset.suffix||'')});return}
+  if(RM_HOME){if(window.__procInit)window.__procInit();document.documentElement.classList.add('rm');document.querySelectorAll('[data-count]').forEach(el=>{el.textContent=el.dataset.count+(el.dataset.suffix||'')});return}
   if(window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   if(innerWidth>768){ScrollTrigger.create({trigger:'#svcScroll',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{P=s.progress}});}
   gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
@@ -493,12 +647,112 @@ function initExp(){
   document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suffix||'',o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:end,duration:1.6,ease:'power2.out',onUpdate:()=>{const n=Math.round(o.v);el.textContent=(n<10?'0'+n:''+n)+suf}})})});
   const marq=document.getElementById('marq');let mx=0,spd=.6,skew=0;marq.innerHTML+=marq.innerHTML;const half=()=>marq.scrollWidth/2;if(lenis)lenis.on('scroll',({velocity})=>{skew=Math.max(-6,Math.min(6,velocity*.35));spd=.6+Math.min(6,Math.abs(velocity)*.25)});(function m(){mx-=spd;if(-mx>=half())mx+=half();skew*=.9;marq.style.transform=`translateX(${mx}px) skewX(${skew}deg)`;requestAnimationFrame(m)})();
   gsap.utils.toArray('.hero h1 .rowline>span').forEach((s,i)=>gsap.to(s,{y:0,duration:1.1,ease:'power4.out',delay:.1+i*.12}));
+  if(window.__procInit)window.__procInit();
   gsap.from('.hero .lede,.hero .ctas,.hero .br,.hint',{opacity:0,y:16,duration:.9,ease:'power3.out',stagger:.1,delay:.5});
 }
 setTheme('slate');
 (function(){const pre=document.getElementById('pre'),num=document.getElementById('preNum'),o={v:0};let seen=false;try{seen=sessionStorage.getItem('tgPre')==='1';sessionStorage.setItem('tgPre','1')}catch(e){}
   if(RM_HOME||seen){pre.style.display='none';initExp();return}
   gsap.to(o,{v:100,duration:1.1,ease:'power2.inOut',onUpdate:()=>{num.textContent=(o.v<10?'00':o.v<100?'0':'')+Math.round(o.v)},onComplete:()=>{gsap.to(pre,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:()=>{pre.style.display='none';initExp()}})}});})();
+</script>
+<script>/* ===== next-gen sections ===== */
+{
+const RMx=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* --- agent in action --- */
+const SC=[
+ {title:'agent run · support ticket',steps:[
+  ['in','<small>Inbound email · customer</small>Hi, my order arrived with a cracked screen. Can I get a replacement before Friday?'],
+  ['think','Reading message · intent: replacement · urgency: high',0],
+  ['tool','<span class="k">helpdesk.find_order</span>(customer_email) → order found · delivered 2 days ago · <span class="ok">within return window</span>',1],
+  ['tool','<span class="k">inventory.check</span>(sku) → <span class="ok">in stock</span> · ships today',1],
+  ['out','Draft reply: “Sorry about that. A replacement ships today and arrives Thursday. A prepaid return label is attached.”',2],
+  ['appr','Create replacement order and send reply?|Refund value above auto-approve limit, so a person signs off',3],
+  ['tool','<span class="k">orders.create_replacement</span>() · <span class="k">helpdesk.reply</span>() · <span class="k">crm.log</span>() → <span class="ok">done</span>',4],
+  ['done','Ticket resolved · logged to CRM',4]]},
+ {title:'agent run · inbound lead',steps:[
+  ['in','<small>Website form · new lead</small>We’re a 140-person logistics company. Looking to automate quote requests that come in by email.'],
+  ['think','Enriching lead · company size 140 · industry: logistics · intent: automation',0],
+  ['tool','<span class="k">crm.lookup</span>(domain) → new account · no open deals',1],
+  ['tool','<span class="k">scoring.fit</span>() → <span class="ok">matches ideal profile</span> (50–500 employees, ops workflow)',1],
+  ['out','Draft: personalised reply with two relevant guides and three meeting slots this week.',2],
+  ['appr','Book a discovery call and send reply?|Sales lead reviews high-fit leads before outreach',3],
+  ['tool','<span class="k">calendar.hold</span>() · <span class="k">crm.create_deal</span>() · <span class="k">email.send</span>() → <span class="ok">done</span>',4],
+  ['done','Deal created · owner notified',4]]},
+ {title:'agent run · supplier invoice',steps:[
+  ['in','<small>Accounts inbox · PDF attached</small>Invoice for March freight services. Please find attached.'],
+  ['think','Extracting document · supplier, line items, totals, due date',0],
+  ['tool','<span class="k">erp.match_po</span>(supplier, amount) → purchase order found · <span class="ok">quantities match</span>',1],
+  ['tool','<span class="k">rules.check</span>() → one line 4% above contract rate · flagged',1],
+  ['out','Prepared: bill drafted in ERP with the variance noted for review.',2],
+  ['appr','Approve bill with flagged variance?|Anything outside contract terms goes to a person',3],
+  ['tool','<span class="k">erp.post_bill</span>() · <span class="k">ap.schedule_payment</span>() → <span class="ok">done</span>',4],
+  ['done','Bill posted · payment scheduled',4]]}
+];
+const body=document.getElementById('cbody'),stat=document.getElementById('cstat'),ttl=document.getElementById('ctitle'),stepsEl=[...document.querySelectorAll('#dsteps li')];
+let run=0,cur=0,waiting=null;
+function mark(n){stepsEl.forEach((l,i)=>{l.classList.toggle('on',i===n);l.classList.toggle('done',i<n)})}
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
+const wait=ms=>new Promise(r=>setTimeout(r,RMx?0:ms));
+async function play(i){
+  const id=++run;cur=i;body.innerHTML='';ttl.textContent=SC[i].title;stat.textContent='running';mark(-1);
+  for(const [t,h,st] of SC[i].steps){
+    if(id!==run)return;
+    if(st!==undefined)mark(st);
+    if(t==='in'){add('msg in',h);await wait(900)}
+    else if(t==='think'){const d=add('think',h+' <span class="typing"><i></i><i></i><i></i></span>');await wait(1300);if(id!==run)return;d.querySelector('.typing')?.remove()}
+    else if(t==='tool'){add('tool','› '+h);await wait(1000)}
+    else if(t==='out'){add('msg out',h);await wait(900)}
+    else if(t==='appr'){const [q,why]=h.split('|');const d=add('appr',`<p>${q}<small>${why}</small></p><button type="button">Approve</button>`);stat.textContent='waiting for approval';
+      await new Promise(res=>{const b=d.querySelector('button');waiting=()=>{d.classList.add('done');b.textContent='Approved ✓';b.disabled=true;res()};b.addEventListener('click',waiting,{once:true});setTimeout(()=>{if(!b.disabled&&id===run)waiting()},RMx?600000:6500)});
+      if(id!==run)return;stat.textContent='running';await wait(500)}
+    else if(t==='done'){add('donex','✓ '+h);mark(5);stat.textContent='complete'}
+  }
+}
+const tabs=document.getElementById('dtabs');
+if(tabs){
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));play(+b.dataset.s)});
+  document.getElementById('replay').addEventListener('click',()=>play(cur));
+  let started=false;new IntersectionObserver(([e],o)=>{if(e.isIntersecting&&!started){started=true;o.disconnect();play(0)}},{threshold:.35}).observe(document.getElementById('console'));
+}
+/* --- capabilities --- */
+const list=document.getElementById('capsList');
+if(list){
+  const panels=[...document.querySelectorAll('.cpanel')];
+  const show=n=>{list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.c===n));panels.forEach(p=>p.classList.toggle('on',+p.dataset.c===n))};
+  list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.c)});
+  list.querySelectorAll('button').forEach(b=>b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)show(+b.dataset.c)}));
+  /* generative visual per practice */
+  const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#6f9ceb';
+  document.querySelectorAll('.cviz').forEach(cv=>{
+    const ctx=cv.getContext('2d'),v=+cv.dataset.v,D=Math.min(devicePixelRatio||1,2);let W,H,t=0,vis=false;
+    const size=()=>{W=cv.width=cv.clientWidth*D;H=cv.height=cv.clientHeight*D};size();addEventListener('resize',size);
+    new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(cv);
+    const nodes=Array.from({length:14},(_,i)=>({x:Math.random(),y:Math.random()*.55,p:Math.random()*6}));
+    function draw(){if(vis&&cv.parentElement.classList.contains('on')){t+=.008;ctx.clearRect(0,0,W,H);const c=acc();ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=D;
+      if(v===0){/* agents: connected network with packets */
+        nodes.forEach((n,i)=>{const x=(n.x*.8+.1)*W,y=(n.y*.8+.08)*H;nodes.forEach((m,j)=>{if(j<=i)return;const x2=(m.x*.8+.1)*W,y2=(m.y*.8+.08)*H,d=Math.hypot(x-x2,y-y2);if(d<W*.28){ctx.globalAlpha=.18*(1-d/(W*.28));ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();const k=(t*.6+i*.13)%1;ctx.globalAlpha=.8*(1-d/(W*.28));ctx.beginPath();ctx.arc(x+(x2-x)*k,y+(y2-y)*k,1.6*D,0,7);ctx.fill()}});ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x,y,(2.4+Math.sin(t*3+n.p))*D,0,7);ctx.fill()})}
+      else if(v===1){/* design: golden grid & rotating type specimen frames */
+        ctx.globalAlpha=.16;for(let i=1;i<8;i++){ctx.beginPath();ctx.moveTo(W*i/8,0);ctx.lineTo(W*i/8,H*.62);ctx.stroke()}for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,H*.62*i/5);ctx.lineTo(W,H*.62*i/5);ctx.stroke()}
+        ctx.globalAlpha=.55;const cx=W*.7,cy=H*.3;for(let i=0;i<5;i++){const r=(40+i*26)*D;ctx.beginPath();ctx.arc(cx,cy,r,t+i*.6,t+i*.6+Math.PI*(.6+i*.18));ctx.stroke()}
+        ctx.globalAlpha=.9;ctx.font=`500 ${70*D}px 'Space Grotesk',sans-serif`;ctx.fillText('Aa',W*.12,H*.42)}
+      else if(v===2){/* development: streaming code bars */
+        for(let r=0;r<12;r++){const y=H*.07+r*H*.045,ind=(r%4)*W*.04,len=(.18+((r*37)%50)/100)*W*(.6+.4*Math.sin(t*2+r));ctx.globalAlpha=r%3===0?.85:.25;ctx.fillRect(W*.08+ind,y,len,3*D)}
+        ctx.globalAlpha=.9;const bl=(Math.floor(t*4)%2)?1:0;if(bl)ctx.fillRect(W*.08+W*.04,H*.07+12*H*.045,8*D,14*D)}
+      else{/* growth: compounding curve with moving point */
+        ctx.globalAlpha=.15;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(W*.08,H*.1+i*H*.1);ctx.lineTo(W*.92,H*.1+i*H*.1);ctx.stroke()}
+        ctx.globalAlpha=.85;ctx.lineWidth=2.5*D;ctx.beginPath();for(let i=0;i<=100;i++){const x=W*.08+W*.84*i/100,y=H*.6-Math.pow(i/100,2.2)*H*.5-Math.sin(i*.3+t*2)*3*D;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+        const k=(t*.25)%1,x=W*.08+W*.84*k,y=H*.6-Math.pow(k,2.2)*H*.5;ctx.beginPath();ctx.arc(x,y,6*D,0,7);ctx.fill();ctx.globalAlpha=.25;ctx.beginPath();ctx.arc(x,y,16*D,0,7);ctx.fill()}
+      ctx.globalAlpha=1}
+      if(!RMx)requestAnimationFrame(draw)}
+    if(RMx){vis=true;draw()}else requestAnimationFrame(draw);
+  });
+}
+/* --- process line + pricing bars --- */
+const tiers=document.getElementById('tiers');
+if(tiers){if(RMx)tiers.classList.add('in');else new IntersectionObserver(([e],o)=>{if(e.isIntersecting){tiers.classList.add('in');o.disconnect()}},{threshold:.3}).observe(tiers)}
+window.__procInit=()=>{const f=document.getElementById('pfill');if(!f)return;if(RMx||!window.gsap){f.style.transform='scaleX(1)';return}
+  gsap.to(f,{scaleX:1,ease:'none',scrollTrigger:{trigger:'.ptrack',start:'top 80%',end:'bottom 55%',scrub:true}})};
+}
 </script>
 <script>(function(){var t=document.getElementById('megaTrig'),m=document.getElementById('mega');if(!t||!m)return;var to;function o(){clearTimeout(to);m.classList.add('open')}function c(){to=setTimeout(function(){m.classList.remove('open')},160)}t.addEventListener('mouseenter',o);t.addEventListener('mouseleave',c);m.addEventListener('mouseenter',o);m.addEventListener('mouseleave',c);var b=t.querySelector('.navlink');if(b)b.addEventListener('click',function(e){e.preventDefault();m.classList.toggle('open')});})();</script><script>
 (function(){
