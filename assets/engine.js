@@ -394,7 +394,7 @@
     if (world.userData.dust) world.userData.dust.rotation.y = t * .004;
     renderer.render(scene, cam); placeTags();
   }
-  function loop(now) { if (!visible || document.hidden) return; draw(now); requestAnimationFrame(loop); }
+  function loop(now) { if (!visible || document.hidden) return; if (!window.__genesisActive) draw(now); requestAnimationFrame(loop); }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && visible && !RM) requestAnimationFrame(loop); });
   if (RM) { draw(performance.now()); addEventListener('resize', function () { draw(performance.now()); }); }
   else { requestAnimationFrame(loop); autoT = setTimeout(tour, 3200); }

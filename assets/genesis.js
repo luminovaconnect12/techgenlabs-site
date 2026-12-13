@@ -118,7 +118,7 @@
       ' vec3 pre=mix(vec3(.55,.66,1.),vec3(1.,.95,.85),e);',
       ' vC=mix(mix(pre,cold,burst),vec3(1.,.97,.9),heat);',
       ' vA=mix(.35+e*.65,.55+.45*aSeed.y,burst)*(1.+heat*1.5);',
-      ' gl_PointSize=uSize*(.55+aSeed.z*1.1+heat*1.5)*uPR*(28./max(-mv.z,1.));',
+      ' gl_PointSize=uSize*(.55+aSeed.z*1.1+heat*1.5)*uPR*min(55./max(-mv.z,1.),7.);',
       '}'].join('\n'),
     fragmentShader: 'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);a=pow(a,1.7);gl_FragColor=vec4(vC*a*vA,1.);}'
   });
@@ -136,7 +136,7 @@
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(lp, 3)); g.setAttribute('aL', new T.Float32BufferAttribute(la, 2));
     var m = new T.ShaderMaterial({ uniforms: { uLinks: uLinks, uT: uni.uT }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
       vertexShader: 'attribute vec2 aL;varying vec2 vL;void main(){vL=aL;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: 'uniform float uLinks,uT;varying vec2 vL;void main(){float grow=step(vL.x,uLinks*1.4-vL.y*.4);float pulse=smoothstep(.06,0.,abs(fract(uT*.35+vL.y)-vL.x));gl_FragColor=vec4(vec3(.45,.65,1.)*(.22+pulse*.9)*grow*uLinks,1.);}' });
+      fragmentShader: 'uniform float uLinks,uT;varying vec2 vL;void main(){float grow=step(vL.x,uLinks*1.4-vL.y*.4);float pulse=smoothstep(.06,0.,abs(fract(uT*.35+vL.y)-vL.x));gl_FragColor=vec4(vec3(.45,.65,1.)*(.32+pulse*1.1)*grow*uLinks,1.);}' });
     universe.add(new T.LineSegments(g, m));
     // octahedral node frames
     var op = [], oc = [], oct = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], E = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [4, 3], [3, 5], [5, 2]];
@@ -227,9 +227,9 @@
     uLinks.value = sm(TB + 1.9, TB + 3.6, t);
     // camera: approach, shake, recoil, then pull back and orbit
     var shake = sm(1.5, TB, t) * (t < TB ? .25 : 0) + (t >= TB ? .9 * Math.exp(-(t - TB) * 4) : 0);
-    var z = t < TB ? 34 - sm(0, TB, t) * 12 : 22 + sm(TB, TB + .25, t) * 6 + sm(TB + .4, DUR, t) * 22;
+    var z = t < TB ? 34 - sm(0, TB, t) * 12 : 22 + sm(TB, TB + .25, t) * 6 + sm(TB + .4, DUR, t) * 10;
     var orbitA = sm(TB + .4, DUR + 1, t) * .9;
-    cam.position.set(Math.sin(orbitA) * z * .35 + (Math.random() - .5) * shake, sm(TB + .4, DUR, t) * 11 + (Math.random() - .5) * shake, Math.cos(orbitA) * z);
+    cam.position.set(Math.sin(orbitA) * z * .35 + (Math.random() - .5) * shake, sm(TB + .4, DUR, t) * 7 + (Math.random() - .5) * shake, Math.cos(orbitA) * z);
     cam.lookAt(0, 0, 0);
     universe.rotation.y = t * .02;
     // 8-9 brand + headline
