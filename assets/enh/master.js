@@ -29,7 +29,7 @@ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
 function watch(el){if(RM||!io){el.classList.add('on');return;}io.observe(el);}
 
 /* ---------- HERO ---------- */
-var hero=$('.svm-hero'),h1=hero&&$('h1',hero);
+var hero=$('.svm-hero'),h1=hero&&($('.svm-title',hero)||$('h1',hero));
 if(hero){
  if(h1){split(h1);setTimeout(function(){play(h1,200);},RM?0:380);}
  setTimeout(function(){hero.classList.add('svm-live');},RM?0:900);

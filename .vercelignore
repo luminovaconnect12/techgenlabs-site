@@ -1,0 +1,8 @@
+# Files that must not be served on techgenlabs.com
+# Source and build scripts
+tools/
+assets/enh/*.py
+assets/enh/home-sections.html
+README.md
+# The CMS is deployed as its own Vercel project (techgenlabs-cms.vercel.app); its source should not be public here
+cms/
