@@ -13,7 +13,7 @@ PRIVACY = '''
 <h2>What we collect</h2>
 <ul>
 <li><strong>Project briefs.</strong> When you use the <a href="contact.html">contact form</a>, we receive your name, email address, company (optional), the services you selected and your message.</li>
-<li><strong>Checklist requests.</strong> When you request the <a href="ai-automation-readiness-checklist.html">readiness checklist</a>, we receive your email address.</li>
+<li><strong>Checklist requests.</strong> When you request the <a href="ai-automation-readiness-checklist.html">readiness checklist</a>, we receive your email address. We use it to send the checklist and occasional field notes, our newsletter on AI and automation.</li>
 <li><strong>Emails you send us.</strong> Anything you include in an email to info@techgenlabs.com.</li>
 <li><strong>Analytics.</strong> With your consent where the law requires it, Google Analytics records the pages you view, how you arrived, your device and browser type and your approximate location (country and city). Google Analytics 4 does not store your full IP address.</li>
 <li><strong>Server logs.</strong> Our hosting provider records technical data such as IP address, browser and time of request to deliver the site and protect it from abuse.</li>
@@ -22,7 +22,7 @@ PRIVACY = '''
 <h2>How we use it</h2>
 <ul>
 <li>To reply to your enquiry, discuss your project and prepare a proposal. This is in our legitimate interest and, where relevant, a step you asked us to take before entering a contract.</li>
-<li>To send the checklist you requested. We will not add you to marketing emails unless you ask us to.</li>
+<li>To send the checklist you requested and, because you signed up for them on that form, occasional field notes by email. This is based on your consent. Every email includes an unsubscribe link, or you can email info@techgenlabs.com to stop them at any time. We don&rsquo;t send any other marketing email.</li>
 <li>To understand which pages are useful and improve the site, using analytics. In the UK, the EEA, Switzerland and Quebec this happens only after you accept analytics cookies. Elsewhere it is in our legitimate interest, and you can decline at any time.</li>
 <li>To keep the site secure and working.</li>
 </ul>
@@ -31,7 +31,7 @@ PRIVACY = '''
 <h2>Who processes it for us</h2>
 <ul>
 <li><strong>Vercel</strong> hosts the website.</li>
-<li><strong>FormSubmit</strong> delivers form submissions to our inbox.</li>
+<li><strong>FormSubmit</strong> delivers form submissions, including checklist sign-ups, to our inbox.</li>
 <li><strong>Google</strong> provides Google Analytics and the Google Fonts used on the site.</li>
 <li><strong>Cloudflare (cdnjs) and jsDelivr</strong> deliver some of the site&rsquo;s scripts. Like any web server, they receive your IP address when your browser requests a file.</li>
 </ul>
@@ -45,10 +45,10 @@ PRIVACY = '''
 <p>You can change your choice at any time with the <a href="#cookie-settings" data-consent-open>cookie settings</a> link, which is also in the footer of every page, or by clearing your browser&rsquo;s storage.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep enquiries and related emails for as long as we need them to respond and follow up, and we delete them within 24 months if we do not start working together. Analytics data is kept for up to 14 months.</p>
+<p>We keep enquiries and related emails for as long as we need them to respond and follow up, and we delete them within 24 months if we do not start working together. We keep newsletter subscribers&rsquo; email addresses until they unsubscribe, and then remove them from our mailing list. Analytics data is kept for up to 14 months.</p>
 
 <h2>Your rights</h2>
-<p>Depending on where you live, you can ask to access, correct or delete your personal information, object to or restrict how we use it, receive a copy of it, or withdraw your consent. Email <a href="mailto:info@techgenlabs.com">info@techgenlabs.com</a> and we will respond within one month. You can also complain to your data protection authority: the ICO in the UK, your local authority in the EEA, the Office of the Privacy Commissioner in Canada, or the OAIC in Australia. If you live in California, you have the right to know what we collect and to request deletion. We do not sell or share personal information as defined by California law.</p>
+<p>Depending on where you live, you can ask to access, correct or delete your personal information, object to or restrict how we use it, receive a copy of it, or withdraw your consent, including unsubscribing from field notes. Email <a href="mailto:info@techgenlabs.com">info@techgenlabs.com</a> and we will respond within one month. You can also complain to your data protection authority: the ICO in the UK, your local authority in the EEA, the Office of the Privacy Commissioner in Canada, or the OAIC in Australia. If you live in California, you have the right to know what we collect and to request deletion. We do not sell or share personal information as defined by California law.</p>
 
 <h2>Children</h2>
 <p>This site is for businesses and is not directed at children under 16. We do not knowingly collect their information.</p>
