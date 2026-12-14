@@ -81,6 +81,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     <p>Enter your email and we&rsquo;ll send the printable scorecard plus rough cost bands for each workflow type. The full checklist is right below either way.</p>
     <form class="form" id="leadForm" novalidate>
       <input type="email" id="email" name="email" placeholder="you@company.com" required aria-label="Work email">
+      <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button type="submit">Send it to me</button>
     </form>
     <div class="ok" id="ok">Thanks &mdash; you&rsquo;re on the list. We&rsquo;ll email the scorecard within one business day.</div>
@@ -143,8 +144,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 // Lead capture — set CAPTURE_ENDPOINT to a Formspree/Getform/webhook URL to go live.
 // Until then the form confirms gracefully so nothing is broken for visitors.
 const CAPTURE_ENDPOINT="https://formsubmit.co/ajax/info@techgenlabs.com";
+const T0=Date.now();
 document.getElementById('leadForm').addEventListener('submit',function(e){
   e.preventDefault();
+  if(document.getElementById('hp').value||Date.now()-T0<4000){document.getElementById('leadForm').style.display='none';document.getElementById('ok').style.display='block';return;} // honeypot and time trap
   const email=document.getElementById('email').value.trim();
   if(!email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('email').focus();return;}
   const done=()=>{document.getElementById('leadForm').style.display='none';document.getElementById('ok').style.display='block';};

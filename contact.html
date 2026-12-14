@@ -182,11 +182,11 @@ document.getElementById('chips').addEventListener('click',e=>{const c=e.target.c
 (function(){
 // Contact form -> info@techgenlabs.com via FormSubmit (same service as the readiness checklist).
 var ENDPOINT='https://formsubmit.co/ajax/info@techgenlabs.com';
-var f=document.getElementById('form'),note=document.getElementById('formNote'),btn=f.querySelector('.submit'),busy=false;
+var T0=Date.now(),f=document.getElementById('form'),note=document.getElementById('formNote'),btn=f.querySelector('.submit'),busy=false;
 function msg(t,bad){note.textContent=t;note.style.color=bad?'#ff8a80':'';}
 function success(){gsap.to('#form',{opacity:0,y:-10,duration:.4,onComplete:function(){f.style.display='none';document.getElementById('ok').classList.add('show');gsap.fromTo('#ok',{opacity:0,y:12},{opacity:1,y:0,duration:.6})}})}
 f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
- var d=new FormData(f);if(d.get('_honey'))return success();
+ var d=new FormData(f);if(d.get('_honey')||Date.now()-T0<4000)return success(); // honeypot and time trap: bots fill hidden fields or submit within seconds
  var name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim(),m=(d.get('message')||'').trim();
  if(!name){msg('Please add your name.',1);f.elements.name.focus();return;}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Please add a valid email address.',1);f.elements.email.focus();return;}
