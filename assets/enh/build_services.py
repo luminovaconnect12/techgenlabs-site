@@ -3,6 +3,8 @@
 Use cases, a practice-specific 'how it works' visual, further reading and a service-specific enquiry band.
 Content is written from each page's own scope; no statistics, clients or results."""
 import re, html, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from service_content import C as SC
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 A = {
  'what-is-an-ai-agent':'What is an AI agent? A plain-English guide',
@@ -131,7 +133,7 @@ def block(slug, name, practice, variant, ucs, flow, arts):
     title = {'pipe':'How the system runs','stack':'How it is built','frames':'How the work takes shape','loop':'How we keep improving it'}[variant]
     out = f'''<!--g-svc-start-->
 <section class="g-sec g-uc g-uc--{variant}" aria-labelledby="g-uc-h"><div class="wrap">
- <div class="g-head g-head-split"><div><span class="g-eyebrow">Where it fits</span><h2 id="g-uc-h" class="g-h2"><span class="g-ln"><span>Where we put</span></span> <span class="g-ln"><span><span class="serif">{e(name)}</span> to work.</span></span></h2></div><p class="g-lede">Typical places we put {e(name)} to work. Every engagement starts by checking which one pays back first for you.</p></div>
+ <div class="g-head g-head-split"><div><span class="g-eyebrow">Where it fits</span><h2 id="g-uc-h" class="g-h2"><span class="g-ln"><span>Where we put</span></span> <span class="g-ln"><span><span class="serif">{e(name)}</span> to work.</span></span></h2></div><p class="g-lede">{e(SC[slug]["fits"])}</p></div>
  <ol class="g-uc-list">{uc}</ol>
 </div></section>
 <section class="g-sec g-flow g-flow--{variant}" aria-labelledby="g-flow-h"><div class="wrap">
@@ -145,7 +147,7 @@ def block(slug, name, practice, variant, ucs, flow, arts):
 <section class="g-sec g-read" aria-labelledby="g-read-h"><div class="wrap"><div class="g-read-grid"><div><span class="g-eyebrow">Further reading</span><h2 id="g-read-h" class="g-h2 g-h2-s">Guides on {e(name)}</h2></div><ul class="g-read-list">{lk}</ul></div></div></section>'''
     q = f'contact.html?need={e(P_need(practice))}&amp;service={e(name)}'
     out += f'''
-<section class="g-sec g-ask" aria-labelledby="g-ask-h"><div class="wrap g-ask-wrap"><div><span class="g-eyebrow">Next step</span><h2 id="g-ask-h" class="g-h2 g-h2-s">Tell us about your {e(name)} project.</h2><p class="g-lede">Share a few lines about what you need. A senior person replies, usually with questions before any proposal.</p></div><a class="g-ask-btn" href="{q}" data-cursor data-mag>Start your brief <span aria-hidden="true">&#8599;</span></a></div></section>
+<section class="g-sec g-ask" aria-labelledby="g-ask-h"><div class="wrap g-ask-wrap"><div><span class="g-eyebrow">Next step</span><h2 id="g-ask-h" class="g-h2 g-h2-s">Tell us about your {e(name)} project.</h2><p class="g-lede">{e(SC[slug]["ask"])}</p></div><a class="g-ask-btn" href="{q}" data-cursor data-mag>Start your brief <span aria-hidden="true">&#8599;</span></a></div></section>
 <!--g-svc-end-->'''
     return out
 
@@ -155,7 +157,8 @@ def P_need(practice):
 n=0
 for slug,(name,ucs,flow,arts) in S.items():
     f=os.path.join(ROOT,f'service-{slug}.html'); s=open(f,encoding='utf-8').read()
-    practice=re.search(r'class="eyebrow rv"[^>]*>([^<]+)',s).group(1).replace('&amp;','&')
+    m=re.search(r'data-practice="([^"]+)"',s) or re.search(r'class="eyebrow rv"[^>]*>([^<]+)',s)
+    practice=m.group(1).replace('&amp;','&')
     variant=P[practice][0]
     s=re.sub(r'\n?<!--g-svc-start-->.*?<!--g-svc-end-->','',s,flags=re.S)
     b=block(slug,name,practice,variant,ucs,flow,arts)
