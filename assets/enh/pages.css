@@ -1,0 +1,37 @@
+/* Services hub, About, Work, Contact additions */
+.g-finder-ui{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:start}
+.g-goals{display:flex;flex-direction:column;gap:.5rem}
+.g-goals button{font:inherit;text-align:left;font-family:var(--display);font-size:clamp(1.05rem,1.6vw,1.35rem);color:var(--mist);background:transparent;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.2rem;cursor:pointer;transition:all .35s var(--ease)}
+.g-goals button:hover{color:var(--ink);border-color:var(--line-2)}
+.g-goals button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding-left:1.6rem}
+.g-picks{position:sticky;top:110px;display:grid;gap:.8rem}
+.g-pick{display:block;padding:1.4rem 1.6rem;border:1px solid var(--line-2);border-radius:1.1rem;background:var(--surface);color:var(--ink);text-decoration:none;animation:gpick .6s var(--ease) both;animation-delay:calc(var(--i)*80ms)}
+.g-pick small{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.g-pick strong{display:block;font-family:var(--display);font-weight:500;font-size:1.35rem;margin:.4rem 0}
+.g-pick span{color:var(--mist);font-size:.92rem;line-height:1.5}
+.g-pick:hover{border-color:var(--accent)}
+@keyframes gpick{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.g-finder-ui{grid-template-columns:1fr}.g-picks{position:static}}
+.g-dq{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:stretch}
+.g-dq-list{list-style:none;margin:0;padding:0;counter-reset:q}
+.g-dq-list li{counter-increment:q;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.g-dq-list li:last-child{border-bottom:1px solid var(--line)}
+.g-dq-list p{margin:0;font-family:var(--display);font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.35}
+.g-dq-list p::before{content:"0" counter(q) "  ";font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.15em}
+.g-yn{display:flex;gap:.4rem;flex:none}
+.g-yn button{font:inherit;font-size:.85rem;min-width:4.2rem;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--mist);cursor:pointer;transition:all .3s}
+.g-yn button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.g-dq-out{border:1px solid var(--line-2);border-radius:1.2rem;padding:2rem;background:radial-gradient(120% 100% at 100% 0%,color-mix(in srgb,var(--accent) 14%,transparent),var(--surface) 60%);display:flex;flex-direction:column;justify-content:flex-end;min-height:16rem}
+.g-dq-out h3{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.3rem);margin:.8rem 0 .6rem;letter-spacing:-.02em}
+.g-dq-out p{color:var(--mist);line-height:1.6;margin:0}
+.g-dq-out.pop h3{animation:gpick .6s var(--ease)}
+@media(max-width:900px){.g-dq{grid-template-columns:1fr}.g-dq-list li{flex-direction:column;align-items:flex-start}}
+.g-mlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;counter-reset:m}
+.g-mlist li{position:relative;padding:1.8rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--surface);overflow:hidden}
+.g-mlist li::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease)}
+.g-mlist.in li::after{transform:scaleX(1)}
+.g-mlist li:nth-child(2)::after{transition-delay:.2s}.g-mlist li:nth-child(3)::after{transition-delay:.4s}.g-mlist li:nth-child(4)::after{transition-delay:.6s}
+.g-mn{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--accent)}
+.g-mlist h3{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:.8rem 0 .6rem}
+.g-mlist p{color:var(--mist);line-height:1.6;margin:0}
+.g-direct{margin-top:2rem;color:var(--mist)}.g-direct a{color:var(--ink)}
