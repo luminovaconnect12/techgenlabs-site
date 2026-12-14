@@ -38,7 +38,7 @@ h1 .r{display:block;overflow:hidden}h1 .r>span{display:inline-block;transform:tr
 .chip{border:1px solid var(--line-2);border-radius:999px;padding:.45rem .9rem;font-size:.8rem;color:var(--mist);cursor:pointer;transition:.25s}.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .submit{width:100%;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:1rem;font-weight:600;font-family:var(--display);font-size:1rem;cursor:pointer;transition:filter .3s,transform .3s}.submit:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .note{font-family:var(--mono);font-size:.68rem;color:var(--dim);margin-top:1rem;text-align:center}
-.ok{display:none;text-align:center;padding:2rem 0}.ok.show{display:block}.ok h3{font-family:var(--display);font-size:1.6rem}.ok p{color:var(--mist);margin-top:.6rem}
+.ok{display:none;text-align:center;padding:2rem 0}.ok-fly{width:min(320px,80%);margin:0 auto 1rem}.ok-fly svg{width:100%;height:auto;overflow:visible}.ok-trail{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 6;opacity:.6;stroke-dashoffset:400;animation:okTrail 2.2s ease-out forwards}.ok-plane{fill:var(--accent);offset-path:path("M10 100 C 80 100, 110 30, 170 50 S 260 90, 310 18");offset-rotate:auto;offset-distance:0%;animation:okFly 2.2s cubic-bezier(.5,0,.2,1) forwards}@keyframes okTrail{to{stroke-dashoffset:0}}@keyframes okFly{to{offset-distance:100%}}@media(prefers-reduced-motion:reduce){.ok-trail,.ok-plane{animation:none;stroke-dashoffset:0;offset-distance:100%}}.ok.show{display:block}.ok h3{font-family:var(--display);font-size:1.6rem}.ok p{color:var(--mist);margin-top:.6rem}
 footer{border-top:1px solid var(--line);padding-block:3rem;color:var(--dim);font-size:.85rem;font-family:var(--mono)}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .sw{position:fixed;right:1rem;bottom:1rem;z-index:400;display:flex;gap:.5rem;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line-2);border-radius:999px;padding:.5rem .6rem;align-items:center}.sw .lab{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-inline:.4rem}.sw button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}.sw button.on{border-color:var(--ink)}
 .hasmega{position:static}
@@ -133,7 +133,7 @@ nav .mega .megawrap{display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;alig
       <button class="submit" type="submit" data-cursor data-mag>Send the brief →</button>
       <div class="note" id="formNote" role="status" aria-live="polite">Your brief goes straight to info@techgenlabs.com.</div>
     </form>
-    <div class="ok" id="ok"><h3>Brief received ✦</h3><p>We’ll be in touch within one business day.</p></div>
+    <div class="ok" id="ok"><div class="ok-fly" aria-hidden="true"><svg viewBox="0 0 320 120"><path class="ok-trail" d="M10 100 C 80 100, 110 30, 170 50 S 260 90, 310 18"/><g class="ok-plane"><path d="M0 0 L22 8 L0 16 L5 8 Z"/></g></svg></div><h3>Brief received ✦</h3><p>We’ll be in touch within one business day.</p></div>
   </div>
 </section>
 <!--g-pg-start-->

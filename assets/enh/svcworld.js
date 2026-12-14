@@ -3,8 +3,8 @@
 (function(){
 'use strict';
 var page=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
-var host=document.querySelector('header.phero');
-if(!host||!/^service-/.test(page))return;
+var host=document.querySelector('header.phero,section.phero');
+if(!host||!/^(service-|services$|about$|work$|blog$)/.test(page))return;
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('fx-reduce');
 var MOB=matchMedia('(max-width: 900px)').matches,FINE=matchMedia('(pointer: fine)').matches;
 var cv=document.createElement('canvas');cv.className='g-sculpt g-sculpt-hero sw-cv';cv.setAttribute('aria-hidden','true');host.appendChild(cv);
@@ -348,9 +348,63 @@ S['service-marketing-automation']={cap:'Live · each contact gets the next messa
   Object.keys(N).forEach(function(k){var p=P2(k),hit=o.hit[k]?cl(1-(t-o.hit[k])/.6,0,1):0,dia=k==='q';ctx.save();ctx.translate(p[0],p[1]);if(dia)ctx.rotate(.785);rr(-14-hit*4,-14-hit*4,28+hit*8,28+hit*8,dia?4:14);ctx.fillStyle=A(.15+hit*.6);ctx.fill();ctx.strokeStyle=A(.9);ctx.lineWidth=1.3;ctx.stroke();ctx.restore();
    var hov=P.on&&Math.hypot(P.x-p[0],P.y-p[1])<40;txt(N[k][2],p[0],p[1]+(N[k][1]>.5?34:-24),hov?I(1):M(.9),9,'center',600);});}};
 
+/* ---------- Services hub: a map of four practices ---------- */
+S['services']={cap:'Live · four practices, one connected studio. Hover a practice.',init:function(){},
+ draw:function(t,dt){var H4=[['AI & AUTOMATION',['Agents','Chatbots','Voice AI','Workflows','CRM','Lead gen']],['DEVELOPMENT',['SaaS','Web','Mobile','Custom','APIs']],['DESIGN',['UI/UX','Product','Websites','Apps','Brand','Logo','Motion','Systems']],['GROWTH',['SEO','CRO','Analytics','Marketing']]];
+  var pos=[[.25,.27],[.75,.27],[.25,.75],[.75,.75]],cx=B.x+B.w/2,cy=B.y+B.h/2,act=Math.floor(t/2.4)%4,i;
+  if(P.on){var bd=1e9;pos.forEach(function(p,k){var d=Math.hypot(P.x-(B.x+p[0]*B.w),P.y-(B.y+p[1]*B.h));if(d<bd){bd=d;act=k;}});}
+  var beam=Math.atan2(B.y+pos[act][1]*B.h-cy,B.x+pos[act][0]*B.w-cx);
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,Math.max(B.w,B.h)*.7,beam-.25,beam+.25);ctx.closePath();var g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(B.w,B.h)*.7);g.addColorStop(0,A(.18));g.addColorStop(1,A(0));ctx.fillStyle=g;ctx.fill();
+  H4.forEach(function(h,k){var hx=B.x+pos[k][0]*B.w,hy=B.y+pos[k][1]*B.h,on=k===act,n=h[1].length,rad=Math.min(B.w,B.h)*.17;
+   line(cx,cy,hx,hy,A(on?.7:.15),on?1.6:1);
+   h[1].forEach(function(nm,j){var a=j/n*6.2832+t*(k%2?.15:-.12),x=hx+Math.cos(a)*rad*(1+.08*Math.sin(t+j)),y=hy+Math.sin(a)*rad*.75;line(hx,hy,x,y,on?A(.4):I(.07));dot(x,y,on?3.5:2.2,on?A(1):I(.35));
+    if(on||!MOB)txt(nm,x,y-8,on?I(.95):M(.5),on?10:9,'center',on?600:400);});
+   dot(hx,hy,on?11:7,on?A(1):I(.25));if(on){ctx.beginPath();ctx.arc(hx,hy,18+4*Math.sin(t*4),0,6.283);ctx.strokeStyle=A(.5);ctx.stroke();}
+   txt(h[0],hx,hy+(pos[k][1]<.5?-rad*.75-14:rad*.75+24),on?A(1):M(.8),10,'center',700);});
+  dot(cx,cy,5,I(.9));}};
+/* ---------- About: one studio, four practices, rings of growth ---------- */
+S['about']={cap:'Live · one studio at the core, four practices growing around it.',init:function(){},
+ draw:function(t,dt){var cx=B.x+B.w*(MOB?.34:.38),cy=B.y+B.h/2,R0=Math.min(B.w,B.h)*.095,L=['AI & AUTOMATION','DEVELOPMENT','DESIGN','GROWTH'],i,j;
+  var grow=RM?1:cl((t-.3)/4,0,1);
+  for(i=0;i<4;i++){var rad=R0*(1.6+i*.9),k=cl(grow*4-i,0,1);if(k<=0)break;var hov=P.on&&Math.abs(Math.hypot(P.x-cx,P.y-cy)-rad)<R0*.45;
+   ctx.beginPath();for(j=0;j<=180;j++){var a=j/180*6.2832*k-1.5708,n=1+.04*Math.sin(a*5+i*2+t*.4)+.025*Math.sin(a*11-t*.3+i);var x=cx+Math.cos(a)*rad*n,y=cy+Math.sin(a)*rad*n;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+   ctx.strokeStyle=hov?A(1):A(.35+i*.1);ctx.lineWidth=hov?2.6:1.4;ctx.stroke();ctx.lineWidth=1;
+   for(j=0;j<3;j++){var a2=t*(.25-i*.04)*(i%2?1:-1)+j*2.094;if(a2%6.283>6.283*k)continue;dot(cx+Math.cos(a2)*rad,cy+Math.sin(a2)*rad,3,I(.9));}
+   if(k>=1){var la=-1.35+i*.8,lx=cx+Math.cos(la)*rad,ly=cy+Math.sin(la)*rad,col=MOB?B.x+B.w*.7:cx+R0*(1.6+3*.9)*1.06+18;var ty=cy+(i-1.5)*B.h*.17;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(col-30,ty);ctx.lineTo(col-6,ty);ctx.strokeStyle=I(.25);ctx.stroke();dot(lx,ly,2.5,A(1));txt(L[i],col,ty+4,hov?I(1):M(.95),10,'left',600);}}
+  var g=ctx.createRadialGradient(cx,cy,0,cx,cy,R0*1.3);g.addColorStop(0,A(.95));g.addColorStop(1,A(.05));dot(cx,cy,R0*(1+.04*Math.sin(t*2)),g);txt(MOB?'STUDIO':'ONE STUDIO',cx,cy+4,rgba([10,12,18],.95),MOB?8:10,'center',700);}};
+/* ---------- Work: a moving film strip of systems in production ---------- */
+S['work']={cap:'Live · systems in production. Move across to scrub the reel.',init:function(){this.x=0;this.v=40;},
+ draw:function(t,dt){var o=this,fh=B.h*.56,fw=fh*1.35,y=B.y+B.h*.22,gap=18,i;
+  var want=P.on?((P.x-(B.x+B.w/2))/(B.w/2))*220:40;o.v=lerp(o.v,want,.05);o.x=(o.x+o.v*dt)%((fw+gap)*8);
+  rr(B.x-40,y-34,B.w+80,fh+68,6);ctx.fillStyle=I(.03);ctx.fill();
+  for(i=-2;i<(B.w+80)/22+2;i++){var hx=B.x-40+((i*22-o.x)%((B.w+120))+(B.w+120))%(B.w+120);rr(hx,y-24,10,12,2);ctx.fillStyle=I(.12);ctx.fill();rr(hx,y+fh+12,10,12,2);ctx.fill();}
+  ctx.save();ctx.beginPath();ctx.rect(B.x-40,y-34,B.w+80,fh+68);ctx.clip();
+  for(i=-1;i<10;i++){var fx=B.x+i*(fw+gap)-o.x%(fw+gap),kind=((i+Math.floor(o.x/(fw+gap)))%5+5)%5,cxm=fx+fw/2,mid=Math.abs(cxm-(B.x+B.w/2))<fw*.6;
+   rr(fx,y,fw,fh,8);ctx.fillStyle=mid?A(.1):I(.04);ctx.fill();ctx.strokeStyle=mid?A(.9):I(.12);ctx.lineWidth=mid?1.6:1;ctx.stroke();ctx.lineWidth=1;
+   ctx.save();rr(fx+8,y+8,fw-16,fh-16,5);ctx.clip();var ix=fx+8,iy=y+8,iw=fw-16,ih=fh-16,j;
+   if(kind===0)for(j=0;j<9;j++){var bh=ih*(.2+.7*Math.abs(Math.sin(j*.7+t*.8)));ctx.fillStyle=j===8?A(1):A(.4);ctx.fillRect(ix+8+j*(iw-16)/9,iy+ih-8-bh,(iw-16)/9-4,bh);}
+   else if(kind===1){for(j=0;j<4;j++){ctx.beginPath();ctx.arc(ix+iw/2,iy+ih/2,(j+1)*ih*.11,t*(j%2?1:-1),t*(j%2?1:-1)+4.2);ctx.strokeStyle=A(.3+j*.18);ctx.lineWidth=2;ctx.stroke();}ctx.lineWidth=1;}
+   else if(kind===2){for(j=0;j<3;j++){rr(ix+10,iy+10+j*ih*.3,iw*(.5+.15*j),ih*.2,4);ctx.fillStyle=j===0?A(.6):I(.1);ctx.fill();}}
+   else if(kind===3){ctx.beginPath();for(j=0;j<=40;j++){var xx=ix+j/40*iw,yy=iy+ih/2+Math.sin(j*.4+t*2)*ih*.25*Math.sin(j*.08);j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.strokeStyle=A(.9);ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=1;}
+   else{for(j=0;j<12;j++){dot(ix+iw*(.15+.7*((j*.37)%1)),iy+ih*(.2+.6*((j*.61)%1)),3,A(.8));if(j)line(ix+iw*(.15+.7*((j*.37)%1)),iy+ih*(.2+.6*((j*.61)%1)),ix+iw*(.15+.7*(((j-1)*.37)%1)),iy+ih*(.2+.6*(((j-1)*.61)%1)),A(.25));}}
+   ctx.restore();txt(('0'+((i+Math.floor(o.x/(fw+gap)))%9+9)%9+1).slice(-2),fx,y+fh+44,mid?A(1):M(.6),9,'left',600);}
+  ctx.restore();}};
+/* ---------- Blog: movable type setting itself ---------- */
+S['blog']={cap:'Live · field notes, set in type.',init:function(){this.w=0;},
+ draw:function(t,dt){var W4=['AGENTS','SOFTWARE','DESIGN','GROWTH','FIELD NOTES'],cyc=t/4,wi=Math.floor(cyc)%W4.length,k=cyc%1,word=W4[wi],n=word.length,sz=Math.min(B.w/(n*.72),B.h*.32),i;
+  var x0=B.x+B.w/2-n*sz*.62/2,y0=B.y+B.h*.55;
+  for(i=0;i<5;i++){line(B.x,B.y+B.h*(.2+i*.15),B.x+B.w,B.y+B.h*(.2+i*.15),I(.05));}
+  ctx.font='600 '+sz.toFixed(0)+'px '+(getComputedStyle(document.documentElement).getPropertyValue('--display')||'sans-serif');ctx.textAlign='center';
+  for(i=0;i<n;i++){var ch=word[i];if(ch===' ')continue;var d=i*.04,fin=eo(cl((k-d)/.25,0,1)),out=eio(cl((k-.82-d*.3)/.15,0,1));
+   var x=x0+(i+.5)*sz*.62,y=y0-(1-fin)*B.h*.6+out*B.h*.2;
+   ctx.globalAlpha=fin*(1-out);rr(x-sz*.31,y-sz*.82,sz*.62,sz*1.02,4);ctx.strokeStyle=I(.1);ctx.stroke();
+   var hov=P.on&&Math.abs(P.x-x)<sz*.31&&Math.abs(P.y-(y-sz*.3))<sz*.5;ctx.fillStyle=hov?A(1):(i%3===0?A(.9):I(.92));ctx.fillText(ch,x,y);}
+  ctx.globalAlpha=1;var cw=cl((k-.2)/.5,0,1);rr(x0,y0+sz*.3,n*sz*.62*cw,3,1.5);ctx.fillStyle=A(.8);ctx.fill();
+  txt('NO. '+('0'+(wi+1)).slice(-2)+' / '+('0'+W4.length).slice(-2),x0,y0+sz*.3+24,M(.8),10,'left',600);}};
+
 var sc=S[page];if(!sc){cv.remove();cap.remove();return;}
 cap.textContent=sc.cap;host.classList.add('sw-on');
-document.documentElement.classList.add('sw-page');
+document.documentElement.classList.add('sw-page','sw-'+page);
 var on=false,last=0,t0=performance.now(),fr=0,inited=false;
 function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.max(1,Math.round(W*DPR));cv.height=Math.max(1,Math.round(H*DPR));box();}
 function frame(now){if(!on&&!RM)return;var t=RM?6.5:(now-t0)/1000,dt=RM?0:Math.min(.05,(now-(last||now))/1000);last=now;

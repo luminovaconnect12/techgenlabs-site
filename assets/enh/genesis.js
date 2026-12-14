@@ -94,7 +94,7 @@ function Sculpture(host,kind,opt,mode,seed){
 window.GSculpt=Sculpture;
 var phero=document.querySelector('header.phero');
 var article=document.querySelector('article.article');
-if(phero&&!/^service-/.test(page)){var m=MAP[page]||['star',{k:8}];Sculpture(phero,m[0],m[1],'hero');}
+if(phero&&!/^(service-|services$|about$|work$)/.test(page)){var m=MAP[page]||['star',{k:8}];Sculpture(phero,m[0],m[1],'hero');}
 else if(article&&innerWidth>=1180){var h1=article.querySelector('h1');if(h1){var box=document.createElement('div');box.className='g-art-hero';article.parentNode.insertBefore(box,article);Sculpture(box,ARTICLE_SHAPES[hash(page)%ARTICLE_SHAPES.length],{p:2+hash(page)%3,q:3+hash(page)%4,t:3,a:3},'article');}}
 
 /* ---------- 2b. Blog: generated covers, search and topics ---------- */
