@@ -6,7 +6,7 @@ ORG_ID = 'https://techgenlabs.com/#org'
 ORG_REF = {'@type': 'Organization', '@id': ORG_ID, 'name': 'TechGen Labs', 'url': 'https://techgenlabs.com/',
            'logo': 'https://techgenlabs.com/apple-touch-icon.png'}
 WEBSITE_REF = {'@type': 'WebSite', '@id': 'https://techgenlabs.com/#website', 'name': 'TechGen Labs', 'url': 'https://techgenlabs.com/'}
-MARKETS = [{'@type': 'Country', 'name': n} for n in ('United States', 'United Kingdom', 'Canada', 'Australia')]
+MARKETS = [{'@type': 'Country', 'name': n} for n in ('United States', 'United Kingdom', 'Canada', 'Australia')] + [{'@type': 'Place', 'name': 'Middle East'}]
 
 SERVICE_H1 = {
  'ai-agents': 'AI agent development', 'ai-chatbots': 'AI chatbot development', 'voice-ai-agents': 'Voice AI agents',

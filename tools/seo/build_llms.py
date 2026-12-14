@@ -19,7 +19,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     elif '"BlogPosting"' in s or n == 'ai-automation-readiness-checklist.html':
         guides.append(line(n))
 out = ['# TechGen Labs', '',
- '> TechGen Labs is a digital product studio that designs and builds AI agents, workflow automation, custom software, SaaS products, web and mobile apps, and growth systems. One senior team covers AI and automation, design, development and growth. It works with companies of roughly 50–500 employees in the United States, the United Kingdom, Canada and Australia. Contact: info@techgenlabs.com.', '',
+ '> TechGen Labs is a digital product studio that designs and builds AI agents, workflow automation, custom software, SaaS products, web and mobile apps, and growth systems. One senior team covers AI and automation, design, development and growth. It works with companies of roughly 50–500 employees in the United States, the United Kingdom, Canada, Australia and the Middle East. Contact: info@techgenlabs.com.', '',
  'Key facts:',
  '- Engagements start with a fixed-scope pilot on one workflow, with a working demo every Friday and a go or no-go decision before further work.',
  '- Published AI agent price ranges: simple pilots $5,000–$50,000, mid-tier builds $20,000–$80,000, advanced multi-agent systems $100,000 and up. These are indicative ranges, not quotes.',

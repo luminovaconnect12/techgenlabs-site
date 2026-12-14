@@ -9,7 +9,7 @@ import round2
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GA_ID = 'G-MP6YGB7RGG'
 LOGO = 'https://techgenlabs.com/apple-touch-icon.png'
-MARKETS = ['United States', 'United Kingdom', 'Canada', 'Australia']
+MARKETS = ['United States', 'United Kingdom', 'Canada', 'Australia']  # countries; the Middle East is added as a Place below
 # EEA + UK + Switzerland + Quebec: analytics off until the visitor accepts.
 OPT_IN = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
           'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH','CA-QC']
@@ -49,13 +49,14 @@ SERVICE_DESC = {
 }
 
 TEXT = [  # (old, new) applied to every page, visible copy and JSON-LD alike
+ ('in the US, UK, Canada and Australia', 'in the US, UK, Canada, Australia and the Middle East'),
  ('TechGen Labs is a United States digital product studio', 'TechGen Labs is a digital product studio'),
  ('TechGen Labs is a US digital product studio', 'TechGen Labs is a digital product studio'),
  ('growth systems — built for US companies scaling without adding headcount.', 'growth systems — built for companies scaling without adding headcount.'),
- ('AI automation &amp; growth systems for US companies', 'AI automation &amp; growth systems for companies in the US, UK, Canada and Australia'),
+ ('AI automation &amp; growth systems for US companies', 'AI automation &amp; growth systems for companies in the US, UK, Canada, Australia and the Middle East'),
  ('growth systems for US companies (50–500 employees)', 'growth systems for companies with 50–500 employees'),
- ('US companies of roughly 50–500 employees', 'Companies of roughly 50–500 employees in the US, UK, Canada and Australia'),
- ('at US SMB and mid-market companies', 'at SMB and mid-market companies in the US, UK, Canada and Australia'),
+ ('US companies of roughly 50–500 employees', 'Companies of roughly 50–500 employees in the US, UK, Canada, Australia and the Middle East'),
+ ('at US SMB and mid-market companies', 'at SMB and mid-market companies in the US, UK, Canada, Australia and the Middle East'),
  ('AI, Software, Design & Growth Services for US Companies | TechGen Labs', 'AI, Software, Design & Growth Services | TechGen Labs'),
  # 7. GA4 lead events, fired only after FormSubmit confirms the send
  (".then(success)\n .catch(", ".then(function(){if(window.gtag)gtag('event','generate_lead',{form_id:'contact_brief'});success();})\n .catch("),
@@ -78,9 +79,9 @@ def fix_ld(s):
                 t = x.get('@type')
                 if t == 'Organization' and x.get('@id', '').endswith('#org') or (t == 'Organization' and 'sameAs' in x):
                     x['logo'] = LOGO
-                    x['areaServed'] = [{'@type': 'Country', 'name': n} for n in MARKETS]
+                    x['areaServed'] = [{'@type': 'Country', 'name': n} for n in MARKETS] + [{'@type': 'Place', 'name': 'Middle East'}]
                     if x.get('sameAs') == []: x.pop('sameAs')
-                if t == 'ContactPoint': x['areaServed'] = ['US', 'GB', 'CA', 'AU']
+                if t == 'ContactPoint': x['areaServed'] = ['US', 'GB', 'CA', 'AU', 'Middle East']
                 if t == 'Organization' and isinstance(x.get('logo'), dict) and x['logo'].get('url', '').endswith('og-cover.png'):
                     x['logo']['url'] = LOGO
                 for v in x.values(): walk(v)
