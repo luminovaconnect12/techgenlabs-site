@@ -96,3 +96,18 @@
   .h3-card,.h3-card summary,.h3-card .h3-back{transition:none!important}
 }
 .h3-glyph text.lab{display:none}
+
+/* Stats: instrument gauges */
+.h3-gst{position:relative}
+.h3-gauge{display:block;width:min(100%,13rem);height:auto;margin-bottom:.6rem;overflow:visible}
+.h3-gauge .tk line{stroke:var(--line-2);stroke-width:1.2}
+.h3-gauge .bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:6;stroke-linecap:round}
+.h3-gauge .fg{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(111,156,235,.55))}
+.h3-gauge .nd{transform-origin:100px 110px;transform:rotate(0deg);transition:transform 1.9s cubic-bezier(.3,1.4,.5,1)}
+.h3-gauge .nd line{stroke:var(--ink);stroke-width:2}
+.h3-gauge .nd circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.h3-gauge text{font-family:var(--mono);font-size:9px;letter-spacing:.14em;fill:var(--dim);text-transform:uppercase}
+.h3-gon .h3-gauge .fg{stroke-dashoffset:var(--f)}
+.h3-gon .h3-gauge .nd{transform:rotate(var(--r))}
+.h3-gst:nth-child(2) .h3-gauge .fg{transition-delay:.15s}.h3-gst:nth-child(3) .h3-gauge .fg{transition-delay:.3s}.h3-gst:nth-child(4) .h3-gauge .fg{transition-delay:.45s}
+@media(prefers-reduced-motion:reduce){.h3-gauge .fg,.h3-gauge .nd{transition:none}}

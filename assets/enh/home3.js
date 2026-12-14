@@ -147,5 +147,23 @@
     if (!RM) { stack(); addEventListener('resize', stack); new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) dk.classList.add('dealt'); }); }, { threshold: .3 }).observe(dk); }
     else dk.classList.add('dealt');
   }
+  /* ---- Stats: instrument gauges ---- */
+  var sts = document.querySelectorAll('section.stats .st');
+  if (sts.length) {
+    var FR = [1, 1, 1, .9], TK = [4, 1, 10, 10], LB = ['4 of 4 practices', 'pilot 1', '100 / 100', '90 / 100'];
+    sts.forEach(function (st, i) {
+      st.classList.add('h3-gst');
+      var g = document.createElementNS(NS, 'svg'); g.setAttribute('viewBox', '0 0 200 120'); g.setAttribute('class', 'h3-gauge'); g.setAttribute('aria-hidden', 'true');
+      var A = 'M20 110 A80 80 0 0 1 180 110', ticks = '';
+      for (var t = 0; t <= TK[i]; t++) { var a = Math.PI - Math.PI * t / TK[i], x1 = 100 + 88 * Math.cos(a), y1 = 110 - 88 * Math.sin(a), x2 = 100 + 96 * Math.cos(a), y2 = 110 - 96 * Math.sin(a); ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'; }
+      var na = Math.PI - Math.PI * FR[i];
+      g.innerHTML = '<g class="tk">' + ticks + '</g><path class="bg" d="' + A + '" pathLength="100"/><path class="fg" d="' + A + '" pathLength="100" style="--f:' + (100 - FR[i] * 100) + '"/>' +
+        '<g class="nd" style="--r:' + (FR[i] * 180) + 'deg"><line x1="100" y1="110" x2="34" y2="110"/><circle cx="100" cy="110" r="5"/></g><text x="100" y="98" text-anchor="middle">' + LB[i] + '</text>';
+      st.insertBefore(g, st.firstChild);
+    });
+    var sec = document.querySelector('section.stats');
+    if (RM) sec.classList.add('h3-gon');
+    else new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { sec.classList.add('h3-gon'); o.disconnect(); } }); }, { threshold: .35 }).observe(sec);
+  }
   requestAnimationFrame(tick);
 })();
