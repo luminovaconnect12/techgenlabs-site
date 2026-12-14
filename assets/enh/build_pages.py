@@ -12,7 +12,7 @@ FINDER = '''<!--g-pg-start-->
    <button type="button" aria-pressed="false" data-g="leads">Get more qualified leads</button>
    <button type="button" aria-pressed="false" data-g="support">Answer customers instantly</button>
    <button type="button" aria-pressed="false" data-g="product">Launch a product or platform</button>
-   <button type="button" aria-pressed="false" data-g="brand">Look as good as we are</button>
+   <button type="button" aria-pressed="false" data-g="brand">Refresh how the brand looks</button>
    <button type="button" aria-pressed="false" data-g="convert">Turn traffic into revenue</button>
   </div>
   <div class="g-picks" aria-live="polite"></div>
