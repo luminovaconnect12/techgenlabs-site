@@ -17,8 +17,8 @@ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i)
 function rng(seed){return function(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
 /* ---------- 1. Scroll line ---------- */
-var bar=document.createElement('div');bar.className='g-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
-function onScroll(){var h=doc.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';}
+var pbar=document.createElement('div');pbar.className='g-progress';pbar.setAttribute('aria-hidden','true');document.body.appendChild(pbar);
+function onScroll(){var h=doc.scrollHeight-innerHeight;pbar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- 2. Hero sculptures ---------- */
@@ -58,7 +58,7 @@ var ARTICLE_SHAPES=['knot','sphere','helix','torus','mobius','vortex','shell','i
 
 function Sculpture(host,kind,opt,mode,seed){
  var cv=document.createElement('canvas');cv.className='g-sculpt g-sculpt-'+mode;cv.setAttribute('aria-hidden','true');host.appendChild(cv);
- var ctx=cv.getContext('2d'),R=rng(hash(seed||page)),N=MOBILE?900:(mode==='article'?1300:mode==='mini'?900:2200);
+ var ST=RM||mode==='still';var ctx=cv.getContext('2d'),R=rng(hash(seed||page)),N=mode==='still'?650:MOBILE?900:(mode==='article'?1300:mode==='mini'?900:2200);
  var tgt=SHAPES[kind](N,R,opt||{}),pts=[];
  for(var i=0;i<tgt.length;i++){var a=R()*TAU,b=Math.acos(R()*2-1),r=2.6+R()*2.4;pts.push({x:tgt[i][0],y:tgt[i][1],z:tgt[i][2],sx:r*Math.sin(b)*Math.cos(a),sy:r*Math.cos(b),sz:r*Math.sin(b)*Math.sin(a),d:R()*.6,s:.6+R()*.9});}
  var W=0,H=0,DPR=Math.min(devicePixelRatio||1,MOBILE?1.5:2),t0=performance.now(),mx=0,my=0,tx=0,ty=0,vis=true,col=rgb(accent()),ic=rgb(ink()),frame=0,leave=0;
@@ -66,13 +66,13 @@ function Sculpture(host,kind,opt,mode,seed){
  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.max(1,W*DPR);cv.height=Math.max(1,H*DPR);}
  size();addEventListener('resize',size);
  if(FINE)host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
- if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!RM)requestAnimationFrame(draw);}).observe(host);
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&(!ST||!drawn)){if(ST)size();requestAnimationFrame(draw);}}).observe(host);var drawn=false;
  function ease(x){return x<0?0:x>1?1:1-Math.pow(1-x,4);}
  function draw(now){
-  if(!vis&&!RM)return;
+  if(!vis&&!ST)return;drawn=true;
   if(++frame%40===1){col=rgb(accent());ic=rgb(ink());}
-  var t=RM?2600:(now-t0);mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-  var hr=host.getBoundingClientRect();leave=RM?0:Math.max(0,Math.min(1,-hr.top/(hr.height*.9)));
+  var t=ST?2600:(now-t0);mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  var hr=host.getBoundingClientRect();leave=ST?0:Math.max(0,Math.min(1,-hr.top/(hr.height*.9)));
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   var ry=t*spin+mx*1.1,rx=tilt*Math.sin(t*.00007)+my*.8,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
   var S=Math.min(W,H)*(mode==='article'?.36:mode==='mini'?.38:.34)*(1+leave*.25),ox=W/2,oy=H/2;
@@ -85,10 +85,10 @@ function Sculpture(host,kind,opt,mode,seed){
    ctx.fillStyle='rgba('+Math.round(col[0]+(ic[0]-col[0])*m)+','+Math.round(col[1]+(ic[1]-col[1])*m)+','+Math.round(col[2]+(ic[2]-col[2])*m)+','+a.toFixed(3)+')';
    var r=p.s*f*(MOBILE?1:1.15);ctx.fillRect(X-r/2,Y-r/2,r,r);}
   ctx.globalCompositeOperation='source-over';
-  if(!RM)requestAnimationFrame(draw);
+  if(!ST)requestAnimationFrame(draw);
  }
  requestAnimationFrame(draw);
- document.addEventListener('visibilitychange',function(){if(!document.hidden&&vis&&!RM)requestAnimationFrame(draw);});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&vis&&!ST)requestAnimationFrame(draw);});
 }
 
 window.GSculpt=Sculpture;
@@ -96,6 +96,23 @@ var phero=document.querySelector('header.phero');
 var article=document.querySelector('article.article');
 if(phero){var m=MAP[page]||['star',{k:8}];Sculpture(phero,m[0],m[1],'hero');}
 else if(article&&innerWidth>=1180){var h1=article.querySelector('h1');if(h1){var box=document.createElement('div');box.className='g-art-hero';article.parentNode.insertBefore(box,article);Sculpture(box,ARTICLE_SHAPES[hash(page)%ARTICLE_SHAPES.length],{p:2+hash(page)%3,q:3+hash(page)%4,t:3,a:3},'article');}}
+
+/* ---------- 2b. Blog: generated covers, search and topics ---------- */
+var posts=document.getElementById('posts');
+if(posts){
+ var SH=['knot','sphere','helix','torus','mobius','vortex','shell','ico','ribbon','gem','rings','wave','orbit','bars'];
+ var covers=function(){[].slice.call(posts.querySelectorAll('.card .cover .ph')).forEach(function(ph){if(ph.dataset.g)return;ph.dataset.g=1;var href=ph.closest('.card').getAttribute('href')||'';ph.classList.add('g-ph');GSculpt(ph,SH[hash(href)%SH.length],{p:2+hash(href)%3,q:3+hash(href)%4,k:3+hash(href)%3,t:3,a:3,b:8},'still',href);});};
+ var TOP=[['All',''],['AI agents','agent'],['Automation','automat|zapier|workflow|document|rpa'],['Voice and chat','voice|chatbot|appointment'],['CRM and leads','crm|lead'],['Cost and planning','cost|roi|timeline|pilot|build vs|choose|security']];
+ var fbar=document.createElement('div');fbar.className='g-blogbar';
+ fbar.innerHTML='<label class="g-search"><span class="g-vh">Search articles</span><input type="search" placeholder="Search articles" autocomplete="off"></label><div class="g-topics" role="group" aria-label="Topics"></div><p class="g-count" aria-live="polite"></p>';
+ posts.parentNode.insertBefore(fbar,posts);
+ var tg=fbar.querySelector('.g-topics'),inp=fbar.querySelector('input'),cnt=fbar.querySelector('.g-count'),topic='';
+ TOP.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t[0];b.setAttribute('aria-pressed',i?'false':'true');b.addEventListener('click',function(){topic=t[1];[].forEach.call(tg.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});apply();});tg.appendChild(b);});
+ var apply=function(){var q=inp.value.trim().toLowerCase(),re=topic?new RegExp(topic,'i'):null,n=0,cs=posts.querySelectorAll('.card');[].forEach.call(cs,function(c){var tx=(c.querySelector('h3')||c).textContent;var ok=(!q||tx.toLowerCase().indexOf(q)>=0||(c.querySelector('p')||{textContent:''}).textContent.toLowerCase().indexOf(q)>=0)&&(!re||re.test(tx));c.hidden=!ok;if(ok)n++;});cnt.textContent=n+' of '+cs.length+' articles';};
+ inp.addEventListener('input',apply);
+ covers();apply();
+ if('MutationObserver' in window)new MutationObserver(function(){covers();apply();}).observe(posts,{childList:true});
+}
 
 /* ---------- 3. Light-following cards ---------- */
 if(FINE&&!RM){
