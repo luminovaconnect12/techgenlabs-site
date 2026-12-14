@@ -114,6 +114,14 @@ if(posts){
  if('MutationObserver' in window)new MutationObserver(function(){covers();apply();}).observe(posts,{childList:true});
 }
 
+/* ---------- 2c. Mobile quick-contact pill ---------- */
+if(MOBILE&&page!=='contact'){
+ var qc=document.createElement('a');qc.className='g-qc';qc.href='contact.html';qc.innerHTML='Start a project <span aria-hidden="true">&#8599;</span>';document.body.appendChild(qc);
+ var ft=document.querySelector('footer');
+ var qcs=function(){var show=scrollY>innerHeight*.8;if(ft&&ft.getBoundingClientRect().top<innerHeight)show=false;qc.classList.toggle('on',show);};
+ addEventListener('scroll',qcs,{passive:true});qcs();
+}
+
 /* ---------- 3. Light-following cards ---------- */
 if(FINE&&!RM){
  var SEL='.dcard,.out,.wcard,.pcard,.post-card,.bcard,.card,.vcard,.pr,.step,.faq details,.tldr,.megafeat,.svc-m .scard';
