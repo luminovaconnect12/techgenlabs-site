@@ -1,0 +1,140 @@
+/* Homepage v2 sections — each with its own concept */
+.g-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 1. Three worlds: pinned morphing particle universe */
+.h2-worlds{position:relative;height:340vh;background:var(--bg)}
+.h2-worlds-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.h2-worlds-gl{position:absolute;inset:0;width:100%;height:100%}
+.h2-worlds-hud{position:relative;z-index:2;height:100%;display:grid!important;grid-template-columns:minmax(0,30rem) 1fr;grid-template-rows:auto 1fr auto;padding-top:clamp(6rem,14vh,9rem);padding-bottom:3rem}
+.h2-worlds-top{grid-column:1/-1}
+.h2-worlds-h{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.4vw,3.8rem);letter-spacing:-.035em;line-height:1;margin:0}
+.h2-worlds-h .serif,.h2-chaos-h .serif,.h2-journey-h .serif,.h2-orbit-h .serif,.h2-portals-h .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+.h2-worlds-panels{position:relative;align-self:center}
+.h2-world{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);opacity:0;pointer-events:none;transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.h2-world.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.h2-wn{font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;color:var(--accent)}
+.h2-world h3{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.025em;line-height:1.05;margin:.8rem 0 1rem}
+.h2-world p{color:var(--mist);line-height:1.65;margin:0 0 1.4rem}
+.h2-world ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.h2-world a{display:inline-block;padding:.45rem .85rem;border:1px solid var(--line-2);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.82rem;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px);transition:border-color .3s}
+.h2-world a:hover{border-color:var(--accent)}
+.h2-worlds-rail{grid-column:1/-1;display:flex;gap:2rem;align-items:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);position:relative;padding-top:1.2rem}
+.h2-worlds-rail i{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--line-2)}
+.h2-worlds-rail i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.h2-worlds-rail span.on{color:var(--ink)}
+@media(max-width:900px){.h2-worlds{height:300vh}.h2-worlds-hud{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}.h2-worlds-hud{padding-bottom:5.5rem}.h2-worlds-panels{align-self:end;min-height:24rem}.h2-world a{padding:.35rem .7rem;font-size:.76rem}.h2-world{top:auto;bottom:0;transform:translateY(10%)}.h2-world.on{transform:none}.h2-world p{font-size:.92rem}}
+
+/* 2. Chaos to workflow */
+.h2-chaos{position:relative;padding:clamp(6rem,14vh,10rem) 0;border-top:1px solid var(--line);overflow:hidden}
+.h2-chaos-head{max-width:56rem;margin-bottom:3rem}
+.h2-chaos-h{font-family:var(--display);font-weight:500;font-size:clamp(2.2rem,5.4vw,4.8rem);line-height:1;letter-spacing:-.04em;margin:0}
+.h2-strike{position:relative;color:var(--mist);transition:color .8s}
+.h2-strike::after{content:"";position:absolute;left:0;top:55%;height:.07em;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease)}
+.h2-chaos.on .h2-strike::after{transform:scaleX(1)}
+.h2-chaos-stage{position:relative;height:clamp(26rem,52vw,34rem);border:1px solid var(--line);border-radius:1.6rem;background:radial-gradient(80% 70% at 50% 50%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%),var(--bg);overflow:hidden}
+.h2-chaos-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.5;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.h2-chaos-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.h2-wire{fill:none;stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:4 6;transition:stroke .6s}
+.h2-chaos.on .h2-wire{stroke:color-mix(in srgb,var(--accent) 50%,transparent);stroke-dasharray:none}
+.h2-pulse{fill:var(--accent);filter:drop-shadow(0 0 6px var(--accent));opacity:0;transition:opacity .4s}
+.h2-chaos.on .h2-pulse{opacity:1}
+.h2-node{position:absolute;left:0;top:0;width:10.5rem;padding:.8rem 1rem;border:1px solid var(--line-2);border-radius:.9rem;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(6px);will-change:transform;transition:border-color .6s,box-shadow .6s}
+.h2-node b{display:block;font-family:var(--display);font-weight:500;font-size:.98rem}
+.h2-node small{color:var(--mist);font-size:.74rem}
+.h2-chaos.on .h2-node{border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--accent) 14%,transparent)}
+.h2-node.hot{border-color:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 0 40px color-mix(in srgb,var(--accent) 35%,transparent)!important}
+.h2-core{position:absolute;left:50%;top:50%;width:7rem;height:7rem;margin:-3.5rem 0 0 -3.5rem;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-accent);background:radial-gradient(circle at 35% 30%,#fff,var(--accent) 45%,color-mix(in srgb,var(--accent) 40%,#000));box-shadow:0 0 60px color-mix(in srgb,var(--accent) 50%,transparent);transform:scale(.2);opacity:0;transition:transform 1s var(--ease),opacity .6s}
+.h2-core::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);animation:h2ring 2.4s infinite}
+@keyframes h2ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.7);opacity:0}}
+.h2-chaos.on .h2-core{transform:none;opacity:1}
+.h2-switch{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.8rem;padding:.5rem 1.2rem .5rem .5rem;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-family:var(--display);cursor:pointer;z-index:3}
+.h2-knob{width:3.2rem;height:1.8rem;border-radius:999px;background:var(--line-2);position:relative;transition:background .4s}
+.h2-knob::after{content:"";position:absolute;left:.2rem;top:.2rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ink);transition:transform .5s var(--ease)}
+.h2-switch[aria-pressed="true"] .h2-knob{background:var(--accent)}.h2-switch[aria-pressed="true"] .h2-knob::after{transform:translateX(1.4rem)}
+.h2-sw-on{display:none}.h2-switch[aria-pressed="true"] .h2-sw-on{display:inline}.h2-switch[aria-pressed="true"] .h2-sw-off{display:none}
+.h2-run{margin-top:1.4rem;opacity:.35;transition:opacity .8s;pointer-events:none}
+.h2-chaos.on .h2-run{opacity:1;pointer-events:auto}
+.h2-run .g-tabs{margin-bottom:1rem}
+.h2-run-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1rem}
+@media(max-width:600px){.h2-chaos-stage{height:31rem}.h2-core{top:32%!important}}
+@media(max-width:900px){.h2-run-grid{grid-template-columns:1fr}.h2-node{width:8.4rem;padding:.6rem .75rem}.h2-node small{display:none}.h2-core{width:5rem;height:5rem;margin:-2.5rem 0 0 -2.5rem}}
+
+/* 3. Journey: sticky dial with step artwork */
+.h2-journey{position:relative;border-top:1px solid var(--line);padding:clamp(6rem,14vh,10rem) 0}
+.h2-journey-grid{display:grid!important;grid-template-columns:minmax(0,26rem) 1fr;gap:clamp(2rem,6vw,7rem);align-items:start;height:auto!important}
+.h2-journey-left{position:sticky;top:clamp(6rem,14vh,9rem)}
+.h2-journey-h{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4vw,3.4rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 2.5rem}
+.h2-dial{position:relative;width:min(16rem,60vw);aspect-ratio:1}
+.h2-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.h2-dial-bg{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.h2-dial-fg{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:540.4;stroke-dashoffset:540.4;filter:drop-shadow(0 0 6px var(--accent));transition:stroke-dashoffset .2s linear}
+.h2-dial-n{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:clamp(3.4rem,6vw,5rem);font-weight:500;letter-spacing:-.04em}
+.h2-dial-l{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.h2-steps{list-style:none;margin:0;padding:0}
+.h2-steps li{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .6s;position:relative}
+.h2-steps li.on{opacity:1}
+.h2-steps li>span{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--accent)}
+.h2-steps h3{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,5.6vw,5rem);letter-spacing:-.045em;line-height:1;margin:.6rem 0 1rem}
+.h2-steps p{color:var(--mist);font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.6;max-width:30rem;margin:0}
+.h2-art{position:relative;height:9rem;margin-top:2rem;max-width:30rem}
+.h2-art i{position:absolute;display:block;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:.6rem;transition:transform 1.1s var(--ease),opacity .8s;opacity:0}
+.h2-steps li.on .h2-art i{opacity:1}
+/* discovery: scattered points gathering into a target */
+.h2-art-0 i{width:.8rem;height:.8rem;border-radius:50%;background:var(--accent);border:0;left:50%;top:50%}
+.h2-art-0 i:nth-child(1){transform:translate(-9rem,-3rem)}.h2-art-0 i:nth-child(2){transform:translate(8rem,-2.5rem)}.h2-art-0 i:nth-child(3){transform:translate(-6rem,3rem)}.h2-art-0 i:nth-child(4){transform:translate(10rem,3rem)}.h2-art-0 i:nth-child(5){width:4rem;height:4rem;background:transparent;border:1px solid var(--accent);margin:-1.6rem 0 0 -1.6rem}
+.h2-steps li.on .h2-art-0 i:nth-child(-n+4){transform:translate(0,0)}
+/* design: wireframe panels sliding into place */
+.h2-art-1 i{height:100%;width:30%;top:0;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.h2-art-1 i:nth-child(1){left:0;transform:translateY(30px)}.h2-art-1 i:nth-child(2){left:34%;transform:translateY(-30px)}.h2-art-1 i:nth-child(3){left:68%;transform:translateY(30px)}
+.h2-steps li.on .h2-art-1 i{transform:none}
+/* build: blocks stacking weekly */
+.h2-art-2 i{width:15%;height:22%;bottom:0;background:var(--accent);border:0;transform:translateY(60px) scaleY(.2);transform-origin:50% 100%}
+.h2-art-2 i:nth-child(1){left:0}.h2-art-2 i:nth-child(2){left:17%;height:38%}.h2-art-2 i:nth-child(3){left:34%;height:54%}.h2-art-2 i:nth-child(4){left:51%;height:66%}.h2-art-2 i:nth-child(5){left:68%;height:82%}.h2-art-2 i:nth-child(6){left:85%;height:100%}
+.h2-steps li.on .h2-art-2 i{transform:none}.h2-art-2 i:nth-child(n){transition-delay:calc(var(--d,0)*1s)}
+/* scale: expanding rings */
+.h2-art-3 i{left:50%;top:50%;width:2rem;height:2rem;margin:-1rem 0 0 -1rem;border-radius:50%;transform:scale(.2)}
+.h2-steps li.on .h2-art-3 i:nth-child(1){transform:scale(1)}.h2-steps li.on .h2-art-3 i:nth-child(2){transform:scale(2)}.h2-steps li.on .h2-art-3 i:nth-child(3){transform:scale(3)}.h2-steps li.on .h2-art-3 i:nth-child(4){transform:scale(4)}.h2-steps li.on .h2-art-3 i:nth-child(5){transform:scale(5);opacity:.6}.h2-steps li.on .h2-art-3 i:nth-child(6){transform:scale(6);opacity:.35}.h2-steps li.on .h2-art-3 i:nth-child(7){transform:scale(7);opacity:.15}
+@media(max-width:900px){.h2-journey-grid{grid-template-columns:1fr}.h2-journey-left{position:relative;top:0}.h2-dial{display:none}.h2-steps li{min-height:auto;padding:3rem 0;opacity:1}}
+
+/* 4. Capability orbit */
+.h2-orbit{position:relative;border-top:1px solid var(--line);padding:clamp(6rem,14vh,10rem) 0;overflow:hidden}
+.h2-orbit-grid{display:grid!important;grid-template-columns:minmax(0,28rem) 1fr;gap:3rem;align-items:center;height:auto!important}
+.h2-orbit-h{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4vw,3.4rem);line-height:1.02;letter-spacing:-.035em;margin:0}
+.h2-orbit-keys{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:2rem}
+.h2-orbit-keys button{font:inherit;font-size:.82rem;color:var(--mist);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:.5rem 1rem;cursor:pointer}
+.h2-orbit-keys button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.h2-orbit-read{min-height:1.5em;margin-top:1.2rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.h2-orbit-stage{position:relative;aspect-ratio:1;max-height:76vh;width:100%;cursor:grab}
+.h2-orbit-stage:active{cursor:grabbing}
+.h2-orbit-cv{position:absolute;inset:0;width:100%;height:100%}
+.h2-orbit-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.h2-orbit-grid{grid-template-columns:1fr}.h2-orbit-stage{max-height:none}}
+
+/* 5. Manifest: giant lines that fill with light */
+.h2-manifest{position:relative;border-top:1px solid var(--line);padding:clamp(6rem,14vh,10rem) 0}
+.h2-lines{list-style:none;margin:1.6rem 0 0;padding:0}
+.h2-lines li{display:grid;grid-template-columns:4rem 1fr minmax(0,18rem);gap:1.5rem;align-items:baseline;padding:clamp(1.2rem,3vh,2rem) 0;border-top:1px solid var(--line)}
+.h2-lines li:last-child{border-bottom:1px solid var(--line)}
+.h2-ln-n{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--accent)}
+.h2-ln-t{position:relative;display:inline-block;font-family:var(--display);font-weight:600;font-size:clamp(2rem,6.2vw,6rem);line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 30%,transparent);white-space:nowrap}
+.h2-ln-t::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--ink);-webkit-text-stroke:0;clip-path:inset(0 calc(100% - var(--f,0%)) 0 0);background:linear-gradient(90deg,var(--ink) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.h2-ln-d{color:var(--mist);line-height:1.55;font-size:.95rem;opacity:0;transform:translateX(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.h2-lines li.on .h2-ln-d{opacity:1;transform:none}
+@media(max-width:900px){.h2-lines li{grid-template-columns:2.2rem 1fr}.h2-ln-t{white-space:normal;font-size:clamp(1.8rem,8.4vw,3rem)}.h2-ln-d{grid-column:2;opacity:1;transform:none}}
+
+/* 6. Portals */
+.h2-portals{position:relative;border-top:1px solid var(--line);padding:clamp(6rem,14vh,10rem) 0}
+.h2-portals-head{margin-bottom:3rem}
+.h2-portals-h{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,6vw,5.4rem);letter-spacing:-.045em;line-height:1;margin:0}
+.h2-doors{display:flex;gap:1rem;height:clamp(26rem,60vh,34rem)}
+.h2-door{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;border-radius:1.6rem;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-decoration:none;overflow:hidden;transition:flex-grow .8s var(--ease),border-color .5s}
+.h2-doors:hover .h2-door{flex-grow:.8}.h2-doors .h2-door:hover,.h2-door:focus-visible{flex-grow:1.8;border-color:var(--accent)}
+.h2-door-glow{position:absolute;inset:-30%;background:conic-gradient(from calc(var(--h)*120deg + var(--r,0deg)),transparent 0deg,color-mix(in srgb,var(--accent) 40%,transparent) 60deg,transparent 140deg,transparent 360deg);filter:blur(40px);opacity:.55;transition:opacity .6s;animation:h2spin 14s linear infinite}
+.h2-door:hover .h2-door-glow{opacity:.9}
+@keyframes h2spin{to{transform:rotate(360deg)}}
+.h2-door>*:not(.h2-door-glow){position:relative}
+.h2-door h3{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.4rem);letter-spacing:-.03em;line-height:1.05;margin:.8rem 0 .6rem}
+.h2-door p{color:var(--mist);margin:0 0 1.6rem;line-height:1.55;max-width:22rem}
+.h2-door-go{font-family:var(--display);font-weight:500;color:var(--accent)}
+@media(max-width:900px){.h2-doors{flex-direction:column;height:auto}.h2-door{min-height:15rem}.h2-doors:hover .h2-door,.h2-doors .h2-door:hover{flex-grow:1}}
+@media(prefers-reduced-motion:reduce){.h2-door-glow,.h2-core::after{animation:none}}
