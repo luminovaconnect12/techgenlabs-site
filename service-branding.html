@@ -148,7 +148,7 @@ gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:
 document.querySelectorAll('[data-mag]').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-(r.left+r.width/2))*.3,y:(e.clientY-(r.top+r.height/2))*.5,duration:.4})});el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
 </script><script>
 (function(){
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var RM=false; /* ambient hero background keeps moving under OS reduced motion */
 function acc(){return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#6f9ceb';}
 function bg(){return getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#08090c';}
 function hexToRgb(h){h=(h||'').replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');var n=parseInt(h,16)||0;return[(n>>16)&255,(n>>8)&255,n&255];}

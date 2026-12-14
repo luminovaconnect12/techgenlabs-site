@@ -261,7 +261,7 @@ body[data-c="4"] .svm-close:not(.on) .svm-c{opacity:.2}
 
 /* ---------- section heading reveal + reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){
- .svm-bg *,.svm-hero .sw-stage,.svm-hud span,.svm-hero .btnf::after,body[data-f="1"] .svm-f .wrap,body[data-r="3"] .svm-r .related,.svm-close .btnf,.svm-a .svm-core::before,.svm-a .svm-core::after{animation:none!important}
+ body[data-f="1"] .svm-f .wrap,body[data-r="3"] .svm-r .related,.svm-close .btnf,.svm-a .svm-core::before,.svm-a .svm-core::after{animation:none!important}
  .svm-tx .svm-wd>span,.svm-a .dcard,.svm-close .svm-c,body[data-f="4"] .svm-f .svm-fl,.svm-close h2.svm-ch{transition:none!important;transform:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
 }
 .svm-a,.svm-f,.svm-r,.svm-close{overflow-x:clip}
@@ -277,3 +277,10 @@ body[data-a="1"] .svm-a.svm-pin .dcard .n{font-size:min(8rem,14vh)}
 /* Related marquee: soft edges so pills fade out instead of being cut */
 body[data-r="3"] .svm-mq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);padding-block:.3rem}
 @media(max-width:900px){body[data-a="1"] .svm-a .svm-trk{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}}
+
+/* Hero: headline column never runs under the visual on desktop, and always sits above it */
+@media(min-width:901px){
+ .svm-hero>.wrap{position:relative;z-index:3}
+ .svm-hero .svm-title{font-size:clamp(2.4rem,5vw,5.2rem)!important;max-width:min(16ch,calc(47vw - clamp(1.25rem,4vw,3.5rem)))!important}
+ .svm-hero .lede{max-width:min(36rem,calc(47vw - clamp(1.25rem,4vw,3.5rem)))!important}
+}
