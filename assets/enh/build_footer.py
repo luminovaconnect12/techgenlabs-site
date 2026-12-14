@@ -61,7 +61,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
         old = s[i:j]; smoke = 'footer-smoke' in old; ids = re.findall(r'id="(yr2?)"', old)
     name=os.path.basename(p); k=kind(name)
     if k is None:
-        pr=re.search(r'class="eyebrow rv"[^>]*>([^<]+)',s).group(1).replace('&amp;','&')
+        pm=re.search(r'data-practice="([^"]+)"',s) or re.search(r'class="eyebrow rv"[^>]*>([^<]+)',s); pr=pm.group(1).replace('&amp;','&')
         k={'AI & Automation':1,'Development':2,'Design':3,'Growth':4}[pr]
     s = s[:i] + footer(smoke, ids, k) + s[j:]
     if 'assets/enh/universe.css' not in s:

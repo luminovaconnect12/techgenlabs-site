@@ -14,7 +14,7 @@ guides = []
 for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     n = os.path.basename(p); s = open(p, encoding='utf-8').read()
     if n.startswith('service-'):
-        pr = html.unescape(re.search(r'class="eyebrow rv"[^>]*>([^<]+)', s).group(1))
+        pr = html.unescape((re.search(r'data-practice="([^"]+)"', s) or re.search(r'class="eyebrow rv"[^>]*>([^<]+)', s)).group(1))
         PRACTICES[pr].append(line(n))
     elif '"BlogPosting"' in s or n == 'ai-automation-readiness-checklist.html':
         guides.append(line(n))

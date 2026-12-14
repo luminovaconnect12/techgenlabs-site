@@ -2,7 +2,9 @@
 """Phase A SEO fixes for techgenlabs.com. Idempotent: safe to run again after a design rebuild.
 Run from anywhere: python3 tools/seo/apply_seo.py
 Every change is listed in /mnt/project-files/seo/implementation-log.md (project folder)."""
-import os, re, glob, json, html as H
+import os, re, glob, json, html as H, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import round2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GA_ID = 'G-MP6YGB7RGG'
@@ -114,6 +116,8 @@ for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     # 5. empty CMS template stays out of the index
     if name == 'post.html':
         s = s.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">')
+    # 8. round 2: service H1s, FAQ schema from visible FAQ, more structured data
+    s = round2.apply(name, s)
     # 6. link the homepage by its canonical URL
     s = s.replace('href="index.html"', 'href="/"')
     if s != s0:
