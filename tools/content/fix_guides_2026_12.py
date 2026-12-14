@@ -35,8 +35,8 @@ E['ai-agents-for-hr.html'] = [(o, HR_DESC_NEW) for o in HR_DESC_OLD] + [
   '      <ul>\n'
   '        <li><strong>New York City.</strong> Local Law 144 requires an independent bias audit within the year before an automated employment decision tool is used, a public summary of the results, and notice to candidates.</li>\n'
   '        <li><strong>European Union.</strong> The EU AI Act classes AI used for recruitment, selection and decisions about workers as high-risk. Under the 2026 Digital Omnibus those obligations apply from 2 December 2027, and they include risk management, human oversight and record keeping.</li>\n'
-  '        <li><strong>Anti-discrimination law everywhere.</strong> In the US, UK, Canada and Australia, an employer is responsible for discriminatory outcomes whether a person or a tool produced them. Test screening criteria for bias, keep a human on every hiring decision, and tell candidates when AI is used.</li>\n'
-  '        <li><strong>Data protection.</strong> Candidate and employee data falls under laws such as UK GDPR, the EU GDPR and PIPEDA, which limit solely automated decisions and require transparency about them.</li>\n'
+  '        <li><strong>Anti-discrimination law everywhere.</strong> In the US, UK, Canada and Australia (and under the UAE Labour Law, which bans workplace discrimination), an employer is responsible for discriminatory outcomes whether a person or a tool produced them. Test screening criteria for bias, keep a human on every hiring decision, and tell candidates when AI is used.</li>\n'
+  '        <li><strong>Data protection.</strong> Candidate and employee data falls under laws such as UK GDPR, the EU GDPR, PIPEDA, and the UAE and Saudi Personal Data Protection Laws, which limit solely automated decisions and require transparency about them.</li>\n'
   '      </ul>\n'
   '      <p>This is general information, not legal advice.</p>\n\n'
   '      <h2>How to start (without boiling the ocean)</h2>'),
@@ -84,6 +84,7 @@ E['ai-voice-agents-use-cases-limits-cost.html'] = [
   '      <ul>\n'
   '        <li><strong>United States.</strong> In February 2024 the FCC ruled that AI-generated voices are &ldquo;artificial&rdquo; voices under the Telephone Consumer Protection Act. Outbound AI calls need the called person&rsquo;s prior express consent, and marketing calls need prior express written consent. Several states also require every party&rsquo;s consent to record a call.</li>\n'
   '        <li><strong>UK, Canada and Australia.</strong> Automated and marketing calls are restricted under PECR (UK), the CRTC&rsquo;s Unsolicited Telecommunications Rules (Canada) and the Do Not Call Register Act (Australia), and call recording needs notice.</li>\n'
+  '        <li><strong>Middle East.</strong> Call recordings and caller details are personal data under laws such as the UAE&rsquo;s Personal Data Protection Law (Federal Decree-Law No. 45 of 2021) and Saudi Arabia&rsquo;s Personal Data Protection Law, and telecom regulators in each country set their own rules on marketing calls. Check the rules in every country you call.</li>\n'
   '        <li><strong>Disclosure.</strong> Tell callers at the start that they are speaking to an AI and offer a person. In some places it is required; everywhere it builds trust.</li>\n'
   '      </ul>\n'
   '      <p>This is general information, not legal advice. Check the rules for every country and state you call.</p>\n\n'
