@@ -127,3 +127,4 @@ main.wrap>article.article{position:relative;z-index:1}
 @media(max-width:900px){.g-paths{grid-template-columns:1fr}.g-path{min-height:0}}
 
 @media(prefers-reduced-motion:reduce){.g-rise{opacity:1;transform:none}.g-steps li.now .g-dot{animation:none}}
+.g-sec{overflow-x:clip}
