@@ -6,7 +6,8 @@ var page=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
 if(!/^(service-|services$|about$|work$|blog$)/.test(page))return;
 function mount(host,mode){
 var CLOSE=mode==='close';
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('fx-reduce');
+/* Ambient, non-flashing scenes: they keep running under the OS reduced-motion setting (owner's decision); only an explicit fx-reduce class stills them. */
+var RM=document.documentElement.classList.contains('fx-reduce');
 var MOB=matchMedia('(max-width: 900px)').matches,FINE=matchMedia('(pointer: fine)').matches;
 var stage=document.createElement('div');stage.className=CLOSE?'sw-stage sw-stage-close':'g-sculpt g-sculpt-hero sw-stage';stage.setAttribute('aria-hidden','true');
 var cv=document.createElement('canvas');cv.className='sw-cv';stage.appendChild(cv);host.insertBefore(stage,CLOSE?host.firstChild:null);
