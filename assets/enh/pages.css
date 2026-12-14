@@ -34,4 +34,4 @@
 .g-mn{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--accent)}
 .g-mlist h3{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:.8rem 0 .6rem}
 .g-mlist p{color:var(--mist);line-height:1.6;margin:0}
-.g-direct{margin-top:2rem;color:var(--mist)}.g-direct a{color:var(--ink)}
+.g-direct{margin-top:2rem;color:var(--mist)}.g-direct a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
