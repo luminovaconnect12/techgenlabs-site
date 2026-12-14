@@ -118,17 +118,17 @@ nav .mega .megawrap{display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;alig
   </div>
   <div>
     <form class="form" id="form">
-      <div class="field"><label>Your name</label><input type="text" required placeholder="Jane Doe"></div>
-      <div class="field"><label>Email</label><input type="email" required placeholder="jane@company.com"></div>
-      <div class="field"><label>Company</label><input type="text" placeholder="Company Inc."></div>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" required autocomplete="name" maxlength="120" placeholder="Jane Doe"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" maxlength="160" placeholder="jane@company.com"></div>
+      <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" placeholder="Company Inc."></div>
       <div class="field"><label>What do you need?</label>
         <div class="chips" id="chips">
           <span class="chip" data-cursor>AI &amp; Automation</span><span class="chip" data-cursor>Design</span><span class="chip" data-cursor>Development</span><span class="chip" data-cursor>Growth</span><span class="chip" data-cursor>Not sure yet</span>
         </div>
       </div>
-      <div class="field"><label>Tell us about the project</label><textarea placeholder="What are you trying to build or fix?"></textarea></div>
+      <div class="field"><label for="f-msg">Tell us about the project</label><textarea id="f-msg" name="message" required minlength="10" maxlength="5000" placeholder="What are you trying to build or fix?"></textarea><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></div>
       <button class="submit" type="submit" data-cursor data-mag>Send the brief →</button>
-      <div class="note">In production this posts to your CMS lead pipeline (rate-limited + honeypot).</div>
+      <div class="note" id="formNote" role="status" aria-live="polite">Your brief goes straight to info@techgenlabs.com.</div>
     </form>
     <div class="ok" id="ok"><h3>Brief received ✦</h3><p>We’ll be in touch within one business day.</p></div>
   </div>
@@ -156,7 +156,25 @@ gsap.registerPlugin(ScrollTrigger);if(window.Lenis){const lenis=new Lenis({lerp:
 gsap.to('h1 .r>span',{y:0,duration:1.1,ease:'power4.out',stagger:.1,delay:.1});
 gsap.from('.form,.lede,.contactline',{opacity:0,y:24,duration:1,ease:'power3.out',stagger:.1,delay:.3});
 document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)c.classList.toggle('on')});
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();gsap.to('#form',{opacity:0,y:-10,duration:.4,onComplete:()=>{document.getElementById('form').style.display='none';document.getElementById('ok').classList.add('show');gsap.fromTo('#ok',{opacity:0,y:12},{opacity:1,y:0,duration:.6})}})});
+(function(){
+// Contact form -> info@techgenlabs.com via FormSubmit (same service as the readiness checklist).
+var ENDPOINT='https://formsubmit.co/ajax/info@techgenlabs.com';
+var f=document.getElementById('form'),note=document.getElementById('formNote'),btn=f.querySelector('.submit'),busy=false;
+function msg(t,bad){note.textContent=t;note.style.color=bad?'#ff8a80':'';}
+function success(){gsap.to('#form',{opacity:0,y:-10,duration:.4,onComplete:function(){f.style.display='none';document.getElementById('ok').classList.add('show');gsap.fromTo('#ok',{opacity:0,y:12},{opacity:1,y:0,duration:.6})}})}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+ var d=new FormData(f);if(d.get('_honey'))return success();
+ var name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim(),m=(d.get('message')||'').trim();
+ if(!name){msg('Please add your name.',1);f.elements.name.focus();return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Please add a valid email address.',1);f.elements.email.focus();return;}
+ if(m.length<10){msg('Please tell us a little about the project.',1);f.elements.message.focus();return;}
+ var needs=[].map.call(document.querySelectorAll('#chips .chip.on'),function(c){return c.textContent.trim()}).join(', ')||'Not specified';
+ busy=true;btn.disabled=true;msg('Sending…');
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:name,email:email,company:(d.get('company')||'').trim(),needs:needs,message:m,_replyto:email,_subject:'New project brief from '+name+' (techgenlabs.com)',_template:'table',_captcha:'false'})})
+ .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);})})
+ .then(success)
+ .catch(function(){busy=false;btn.disabled=false;note.innerHTML='';note.style.color='#ff8a80';note.append('Sorry, that did not send. Please email ');var a=document.createElement('a');a.href='mailto:info@techgenlabs.com?subject='+encodeURIComponent('Project brief from '+name)+'&body='+encodeURIComponent(m);a.textContent='info@techgenlabs.com';note.append(a,' directly.');});
+});})();
 document.querySelectorAll('[data-mag]').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-(r.left+r.width/2))*.25,y:(e.clientY-(r.top+r.height/2))*.4,duration:.4})});el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
 </script><script>(function(){var t=document.getElementById('megaTrig'),m=document.getElementById('mega');if(!t||!m)return;var to;function o(){clearTimeout(to);m.classList.add('open')}function c(){to=setTimeout(function(){m.classList.remove('open')},160)}t.addEventListener('mouseenter',o);t.addEventListener('mouseleave',c);m.addEventListener('mouseenter',o);m.addEventListener('mouseleave',c);var b=t.querySelector('.navlink');if(b)b.addEventListener('click',function(e){e.preventDefault();m.classList.toggle('open')});})();</script><script>
 (function(){
