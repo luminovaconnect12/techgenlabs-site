@@ -116,7 +116,7 @@ if(article){
  if(meta&&!meta.querySelector('.g-rt')){var rt=document.createElement('span');rt.className='g-rt';rt.textContent=' · '+Math.max(1,Math.round(words/230))+' min read';meta.appendChild(rt);}
  if(hs.length>2&&innerWidth>=1180){
   var toc=document.createElement('nav');toc.className='g-toc';toc.setAttribute('aria-label','On this page');
-  var t='<p>On this page</p><ol>';hs.forEach(function(h){t+='<li><a href="#'+h.id+'">'+h.textContent.replace(/[<>&]/g,'')+'</a></li>';});toc.innerHTML=t+'</ol>';
+  var t='<p>On this page</p><ol>';hs.forEach(function(h){t+='<li><a href="#'+h.id+'">'+h.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</a></li>';});toc.innerHTML=t+'</ol>';
   article.parentNode.insertBefore(toc,article);
   var links=[].slice.call(toc.querySelectorAll('a'));
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-20% 0px -70% 0px'});hs.forEach(function(h){io.observe(h);});}
