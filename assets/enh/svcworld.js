@@ -375,7 +375,7 @@ S['about']={cap:'Live · one studio at the core, four practices growing around i
    if(k>=1){var la=-1.35+i*.8,lx=cx+Math.cos(la)*rad,ly=cy+Math.sin(la)*rad,col=MOB?B.x+B.w*.7:cx+R0*(1.6+3*.9)*1.06+18;var ty=cy+(i-1.5)*B.h*.17;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(col-30,ty);ctx.lineTo(col-6,ty);ctx.strokeStyle=I(.25);ctx.stroke();dot(lx,ly,2.5,A(1));txt(L[i],col,ty+4,hov?I(1):M(.95),10,'left',600);}}
   var g=ctx.createRadialGradient(cx,cy,0,cx,cy,R0*1.3);g.addColorStop(0,A(.95));g.addColorStop(1,A(.05));dot(cx,cy,R0*(1+.04*Math.sin(t*2)),g);txt(MOB?'STUDIO':'ONE STUDIO',cx,cy+4,rgba([10,12,18],.95),MOB?8:10,'center',700);}};
 /* ---------- Work: a moving film strip of systems in production ---------- */
-S['work']={cap:'Live · systems in production. Move across to scrub the reel.',init:function(){this.x=0;this.v=40;},
+S['work']={cap:'Live · the systems we build. Move across to scrub the reel.',init:function(){this.x=0;this.v=40;},
  draw:function(t,dt){var o=this,fh=B.h*.56,fw=fh*1.35,y=B.y+B.h*.22,gap=18,i;
   var want=P.on?((P.x-(B.x+B.w/2))/(B.w/2))*220:40;o.v=lerp(o.v,want,.05);o.x=(o.x+o.v*dt)%((fw+gap)*8);
   rr(B.x-40,y-34,B.w+80,fh+68,6);ctx.fillStyle=I(.03);ctx.fill();
