@@ -155,7 +155,7 @@ document.addEventListener('mouseover',e=>{if(e.target.closest('[data-cursor],a,b
 gsap.registerPlugin(ScrollTrigger);if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 gsap.to('h1 .r>span',{y:0,duration:1.1,ease:'power4.out',stagger:.1,delay:.1});
 gsap.from('.form,.lede,.contactline',{opacity:0,y:24,duration:1,ease:'power3.out',stagger:.1,delay:.3});
-document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)c.classList.toggle('on')});
+document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)c.classList.toggle('on')});(function(){var n=new URLSearchParams(location.search).get('need');if(!n)return;document.querySelectorAll('#chips .chip').forEach(function(c){if(c.textContent.trim()===n)c.classList.add('on');});})();
 (function(){
 // Contact form -> info@techgenlabs.com via FormSubmit (same service as the readiness checklist).
 var ENDPOINT='https://formsubmit.co/ajax/info@techgenlabs.com';
