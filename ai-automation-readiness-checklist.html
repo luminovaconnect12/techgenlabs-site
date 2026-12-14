@@ -117,7 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 <footer><div class="wrap"><span style="display:flex;align-items:center;gap:14px"><img src="logo-header.png" alt="TechGenLabs" height="30" style="height:30px;width:auto"> &copy; <span id="yr2"></span> TechGenLabs</span><span>info@techgenlabs.com</span></div></footer><script>var y=document.getElementById("yr2");if(y)y.textContent=new Date().getFullYear();</script>
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
+['yr','yr2'].forEach(function(i){var _y=document.getElementById(i);if(_y)_y.textContent=new Date().getFullYear();});
 // Lead capture — set CAPTURE_ENDPOINT to a Formspree/Getform/webhook URL to go live.
 // Until then the form confirms gracefully so nothing is broken for visitors.
 const CAPTURE_ENDPOINT="https://formsubmit.co/ajax/info@techgenlabs.com";
