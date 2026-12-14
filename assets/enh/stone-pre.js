@@ -3,11 +3,14 @@
    and status line) and follows real page loading. While it runs, a stone is thrown at the screen from deep space: it tumbles toward
    the lens, growing as it arrives. At 100 it strikes the glass: a white flash, a shake, cracks race out from
    the point of impact, then the preloader face breaks into shards that fall away and reveal the hero.
-   Exposes window.__stonePre(onHidden, onReveal). Reduced motion: the original slide-up is kept. */
+   Exposes window.__stonePre(onHidden, onReveal). Reduced motion: no shake or flash. */
 (function () {
   'use strict';
   var pre = document.getElementById('pre');
-  if (!pre || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!pre) return;
+  /* the hero still plays its sequence when the system asks for reduced motion (it offers a calmer version),
+     so the preloader does too, minus the screen shake and the white flash */
+  var RMQ = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var st = document.createElement('style'); st.textContent = '#pre .sp-cv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}#pre.sp-on>*:not(.sp-cv){opacity:0}#pre.sp-break{background:transparent!important;pointer-events:none}'; document.head.appendChild(st);
   var DPR = Math.min(devicePixelRatio || 1, 2), W, H, MOB;
   var cv = document.createElement('canvas'); cv.className = 'sp-cv'; cv.setAttribute('aria-hidden', 'true');
@@ -170,8 +173,8 @@
     } else if (mode === 'hit') {
       var a = (hitA += Math.min(.04, Math.max(0, (now - lastN) / 1000)));
       /* flash and shake */
-      if (a < .18) { ctx.fillStyle = 'rgba(255,255,255,' + (.75 * (1 - a / .18)) + ')'; ctx.fillRect(0, 0, W, H); }
-      var sh = a < .35 ? (1 - a / .35) * (MOB ? 9 : 16) : 0; pre.style.transform = sh ? 'translate(' + ((Math.random() - .5) * sh).toFixed(1) + 'px,' + ((Math.random() - .5) * sh).toFixed(1) + 'px)' : '';
+      if (a < .18 && !RMQ) { ctx.fillStyle = 'rgba(255,255,255,' + (.75 * (1 - a / .18)) + ')'; ctx.fillRect(0, 0, W, H); }
+      var sh = a < .35 && !RMQ ? (1 - a / .35) * (MOB ? 9 : 16) : 0; pre.style.transform = sh ? 'translate(' + ((Math.random() - .5) * sh).toFixed(1) + 'px,' + ((Math.random() - .5) * sh).toFixed(1) + 'px)' : '';
       var fall = a - .62; /* cracks race for .62s, then the glass gives way */
       if (fall < 0) {
         ctx.drawImage(face, 0, 0, W, H);
