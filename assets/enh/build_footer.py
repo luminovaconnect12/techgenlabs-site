@@ -8,7 +8,7 @@ COLS = [
  ('Development', [('service-saas-development.html','SaaS Development'),('service-custom-software.html','Custom Software'),('service-web-development.html','Web Development'),('service-mobile-development.html','Mobile Development'),('service-api-integrations.html','API Integrations')]),
  ('Design', [('service-ui-ux-design.html','UI/UX Design'),('service-product-design.html','Product Design'),('service-website-design.html','Website Design'),('service-mobile-app-design.html','Mobile App Design'),('service-branding.html','Branding'),('service-logo-design.html','Logo Design'),('service-motion-design.html','Motion Design'),('service-design-systems.html','Design Systems')]),
  ('Growth', [('service-seo.html','SEO'),('service-conversion-optimization.html','Conversion Optimization'),('service-analytics.html','Analytics'),('service-marketing-automation.html','Marketing Automation')]),
- ('Studio', [('index.html','Home'),('services.html','All services'),('work.html','Work'),('about.html','About'),('contact.html','Contact'),('blog.html','Blog'),('ai-automation-readiness-checklist.html','Readiness checklist'),('what-is-an-ai-agent.html','What is an AI agent?')]),
+ ('Studio', [('/','Home'),('services.html','All services'),('work.html','Work'),('about.html','About'),('contact.html','Contact'),('blog.html','Blog'),('ai-automation-readiness-checklist.html','Readiness checklist'),('what-is-an-ai-agent.html','What is an AI agent?')]),
 ]
 def nav():
     out = []
@@ -40,11 +40,11 @@ def footer(smoke, yr_ids, k=0):
  </div>
  <div class="tg-uni-deck">
   <div class="tg-uni-nav wrap" role="navigation" aria-label="Footer">
-   <div class="tg-uni-about"><a href="index.html" aria-label="TechGen Labs home"><img src="logo-footer.png" alt="TechGenLabs, Next Gen Solutions. Limitless Possibilities." width="160" height="44" loading="lazy"></a><p>A digital product studio building AI agents, automation, custom software, SaaS, web and mobile products and growth systems.</p><a class="tg-mail" href="mailto:info@techgenlabs.com">info@techgenlabs.com</a></div>
+   <div class="tg-uni-about"><a href="/" aria-label="TechGen Labs home"><img src="logo-footer.png" alt="TechGenLabs, Next Gen Solutions. Limitless Possibilities." width="160" height="44" loading="lazy"></a><p>A digital product studio building AI agents, automation, custom software, SaaS, web and mobile products and growth systems.</p><a class="tg-mail" href="mailto:info@techgenlabs.com">info@techgenlabs.com</a></div>
    {nav()}
   </div>
   <p class="tg-uni-brand" aria-hidden="true">TECHGEN LABS</p>
-  <div class="tg-uni-bottom wrap"><span>&copy; <span data-year>2026</span> TechGen Labs. All rights reserved.</span><span>Next Gen Solutions. Limitless Possibilities.</span><a class="tg-top" href="#">Back to top <span aria-hidden="true">&uarr;</span></a></div>
+  <div class="tg-uni-bottom wrap"><span>&copy; <span data-year>2026</span> TechGen Labs. All rights reserved.</span><span>Next Gen Solutions. Limitless Possibilities.</span><span class="tg-legal"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="#cookie-settings" data-consent-open>Cookie settings</a></span><a class="tg-top" href="#">Back to top <span aria-hidden="true">&uarr;</span></a></div>
  </div>{hooks}
 </footer><!--tg-uni-end-->'''
 
