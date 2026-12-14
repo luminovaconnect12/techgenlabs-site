@@ -143,3 +143,4 @@ main.wrap>article.article{position:relative;z-index:1}
 .g-qc{position:fixed;left:1rem;bottom:1rem;z-index:9990;display:inline-flex;gap:.4rem;align-items:center;padding:.8rem 1.2rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-family:var(--display);font-weight:500;font-size:.9rem;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(160%);transition:transform .5s var(--ease)}
 .g-qc.on{transform:none}
 @media(min-width:769px){.g-qc{display:none}}
+.g-toc{transition:opacity .4s}
