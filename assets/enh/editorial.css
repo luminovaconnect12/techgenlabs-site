@@ -1,0 +1,20 @@
+/* Editorial reading layer */
+.g-ed .g-drop::first-letter{float:left;font-family:var(--serif);font-style:italic;font-weight:400;font-size:4.6em;line-height:.82;margin:.08em .14em -.05em 0;color:var(--accent)}
+.g-ed .g-ink{background-image:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 32%,transparent) 58%,color-mix(in srgb,var(--accent) 32%,transparent) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size 1.1s cubic-bezier(.7,0,.2,1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.g-ed .g-ink.on{background-size:100% 100%}
+.g-ed .blocks>h2[data-n]{position:relative}
+.g-ed .blocks>h2[data-n]::after{content:"";display:block;height:1px;margin-top:.9rem;background:linear-gradient(90deg,var(--accent),transparent 70%);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+.g-ed .blocks>h2.g-h-in::after{transform:none}
+.g-mark{position:fixed;right:max(1.5rem,calc((100vw - 46rem)/2 - 17rem));top:50%;width:11rem;transform:translateY(-50%) translateX(12px);opacity:0;pointer-events:none;z-index:2;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);display:grid;justify-items:center;text-align:center}
+.g-mark.on{opacity:1;transform:translateY(-50%)}
+.g-mark svg{width:8.5rem;height:8.5rem;transform:rotate(-90deg)}
+.g-mark-bg{fill:none;stroke:var(--line-2);stroke-width:1}
+.g-mark-fg{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .25s linear}
+.g-mark-n{position:absolute;top:0;left:0;right:0;height:8.5rem;display:grid;place-items:center;font-family:var(--display,inherit);font-weight:600;font-size:3.2rem;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--ink)}
+.g-mark.flip .g-mark-n{animation:gmflip .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes gmflip{from{opacity:0;transform:translateY(14px)}}
+.g-mark-t{margin-top:1rem;font-size:.8rem;line-height:1.4;color:var(--ink);max-width:11rem}
+.g-mark-l{margin-top:.6rem;font-family:var(--mono,monospace);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.g-ed .g-art-hero{transition:opacity .6s}
+@media(max-width:1179px){.g-mark{display:none}}
+@media(prefers-reduced-motion:reduce){.g-ed .g-ink,.g-ed .blocks>h2[data-n]::after,.g-mark{transition:none}.g-mark.flip .g-mark-n{animation:none}}
