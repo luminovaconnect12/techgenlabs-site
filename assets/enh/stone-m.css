@@ -1,0 +1,14 @@
+/* Mobile version of the original stone section (added; desktop untouched).
+   The original turned the rock, smoke and letter scatter off at 768px and below. */
+@media(max-width:768px){
+ html.stone-m .svc-scroll{height:300svh!important}
+ html.stone-m .svc-stage{position:sticky!important;top:0;height:100svh!important;overflow:hidden!important;padding:0!important}
+ html.stone-m #rock,html.stone-m #smoke{display:block!important}
+ html.stone-m .svc-top{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;text-align:center;padding:0!important;top:5.5rem}
+ html.stone-m #words{position:absolute!important;inset:0;display:flex!important;padding:0!important}
+ html.stone-m .w1{font-size:clamp(3.6rem,20vw,6rem)}html.stone-m .w2{font-size:clamp(3.4rem,18vw,5.6rem)}
+ html.stone-m .w3{font-size:clamp(2.2rem,11.4vw,3.6rem)}html.stone-m .w4{font-size:clamp(3.2rem,17vw,5.2rem)}
+ html.stone-m .svc-bot{position:absolute!important;bottom:1.4rem;padding:0 clamp(1.25rem,4vw,3.5rem)!important}
+ html.stone-m .svc-m{background:var(--bg);position:relative;z-index:1;padding-bottom:3rem}
+ html.stone-m .svc-m .scards{padding-top:0}
+}
